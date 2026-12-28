@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "title": "ILM — Verified tutors",
+    "description": "Verified, safe home tutors in Dhaka and online classes for families worldwide."
+  },
+  "brand": { "home": "ILM home", "tagline": "Verified tutors" },
+  "nav": {
+    "main": "Main",
+    "skip": "Skip to content",
+    "tutors": "Find tutors",
+    "classes": "Live classes",
+    "academy": "Online academy",
+    "consultancy": "Consultancy",
+    "pricing": "Pricing",
+    "becomeTutor": "Become a tutor",
+    "about": "About us",
+    "login": "Log in",
+    "register": "Register",
+    "post": "Post a requirement",
+    "postShort": "Post",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchLanguage": "বাংলা",
+    "switchLanguageLabel": "Switch language to Bangla"
+  },
+  "footer": {
+    "about": "Verified, safe home tutors in Dhaka, plus managed online classes for Bangladeshi families worldwide.",
+    "city": "Dhaka",
+    "guardians": "Guardians",
+    "tutors": "Tutors",
+    "company": "Company",
+    "legal": "Legal",
+    "matching": "Assisted matching",
+    "fees": "How fees work",
+    "levels": "Verification levels",
+    "openClassroom": "Open a classroom",
+    "agreement": "Tutor agreement",
+    "contact": "Contact us",
+    "faq": "FAQ",
+    "safety": "Report a safety issue",
+    "privacy": "Privacy policy",
+    "terms": "Terms of service",
+    "refund": "Refund & replacement",
+    "conduct": "Code of conduct",
+    "accept": "We accept",
+    "copyright": "© {year} ILM · Trade license {license} · Dhaka, Bangladesh"
+  },
+  "shell": {
+    "admin": "Admin console",
+    "student": "Student dashboard",
+    "teacher": "Teacher dashboard",
+    "menu": "Dashboard menu",
+    "viewSite": "View public website",
+    "notifications": "Notifications",
+    "help": "Need help?",
+    "helpText": "Call {hotline} or message support.",
+    "logout": "Log out",
+    "search": "Search",
+    "searchHint": "Search tutor, guardian, phone, ID…",
+    "dark": "Dark",
+    "light": "Light",
+    "toDark": "Switch to dark theme",
+    "toLight": "Switch to light theme"
+  },
+  "health": {
+    "title": "ILM setup check",
+    "website": "Website",
+    "api": "API",
+    "database": "Database",
+    "working": "Working",
+    "failing": "Not working",
+    "checking": "Checking"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist or is not ready yet.",
+    "home": "Back to home"
+  },
+  "ui": {
+    "close": "Close",
+    "digit": "Digit {n} of {total}",
+    "chooseFile": "Choose a file",
+    "tryAgain": "Try again"
+  }
+}
