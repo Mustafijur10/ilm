@@ -81,18 +81,20 @@ export function DataTable<Row>({
   columns,
   rows,
   rowKey,
+  selectedKey,
 }: {
   caption: string;
   columns: Column<Row>[];
   rows: Row[];
   rowKey: (row: Row) => string;
+  selectedKey?: string;
 }) {
   return (
     <div
       role="region"
       aria-label={caption}
       tabIndex={0}
-      className="overflow-x-auto rounded-[18px] border border-line bg-surface"
+      className="relative overflow-x-auto rounded-[18px] border border-line bg-surface"
     >
       <table className="w-full min-w-[640px] border-collapse text-left text-sm">
         <caption className="sr-only">{caption}</caption>
@@ -107,7 +109,13 @@ export function DataTable<Row>({
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={rowKey(row)} className="border-t border-line">
+            <tr
+              key={rowKey(row)}
+              className={cn(
+                "border-t border-line",
+                rowKey(row) === selectedKey && "bg-primary-soft/50",
+              )}
+            >
               {columns.map((column) => (
                 <td key={column.key} className="px-4 py-3">
                   {column.cell(row)}

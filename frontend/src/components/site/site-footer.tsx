@@ -1,13 +1,34 @@
-import { useTranslations } from "next-intl";
+import { getLocale, getTranslations } from "next-intl/server";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import { Logo } from "@/components/logo";
 import { Link } from "@/i18n/navigation";
-import { company } from "@/lib/company";
+import { getPages } from "@/lib/content";
+import { getSite } from "@/lib/site";
 
 const COPYRIGHT_YEAR = "2026";
 
-export function SiteFooter() {
-  const t = useTranslations("footer");
-  const nav = useTranslations("nav");
+const LINK = "py-1.5 text-[#d4e2df] hover:text-white";
+
+/** Pages that staff added and want in the footer. */
+async function MoreLinks() {
+  await connection();
+  const pages = await getPages(await getLocale()).catch(() => []);
+  return pages
+    .filter(({ in_footer }) => in_footer)
+    .map(({ slug, title }) => (
+      <Link key={slug} href={`/pages/${slug}`} className={LINK}>
+        {title}
+      </Link>
+    ));
+}
+
+export async function SiteFooter() {
+  const [t, nav, { company }] = await Promise.all([
+    getTranslations("footer"),
+    getTranslations("nav"),
+    getSite(),
+  ]);
 
   const columns = [
     {
@@ -37,7 +58,7 @@ export function SiteFooter() {
         ["/about", nav("about")],
         ["/contact", t("contact")],
         ["/pricing#faq", t("faq")],
-        ["/contact#safety", t("safety")],
+        ["/report", t("safety")],
       ],
     },
     {
@@ -52,7 +73,7 @@ export function SiteFooter() {
   ];
 
   return (
-    <footer className="bg-brand-dark text-white">
+    <footer className="print:hidden bg-brand-dark text-white">
       <div className="page-width flex flex-col gap-10 pt-12 pb-7 sm:pt-16">
         <div className="flex flex-wrap gap-10">
           <div className="flex flex-[2_1_280px] flex-col gap-3.5">
@@ -63,7 +84,7 @@ export function SiteFooter() {
             <address className="text-sm leading-[1.9] text-[#d4e2df] not-italic">
               {company.address}, {t("city")}
               <br />
-              {company.hotline} · {company.supportEmail}
+              {company.hotline} · {company.support_email}
             </address>
           </div>
           {columns.map((column) => (
@@ -79,11 +100,16 @@ export function SiteFooter() {
                 <Link
                   key={label}
                   href={href}
-                  className="py-1.5 text-[#d4e2df] hover:text-white"
+                  className={LINK}
                 >
                   {label}
                 </Link>
               ))}
+              {column.title === t("legal") && (
+                <Suspense fallback={null}>
+                  <MoreLinks />
+                </Suspense>
+              )}
             </nav>
           ))}
         </div>
@@ -102,7 +128,7 @@ export function SiteFooter() {
           <p className="text-[13px] text-[#a7bdb8]">
             {t("copyright", {
               year: COPYRIGHT_YEAR,
-              license: company.tradeLicense,
+              license: company.trade_license,
             })}
           </p>
         </div>

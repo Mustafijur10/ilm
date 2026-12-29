@@ -23,6 +23,12 @@ export function Dialog({ open, title, onClose, children }: DialogProps) {
     if (!open && dialog?.open) dialog.close();
   }, [open]);
 
+  // Next.js keeps left pages in memory. An open dialog there would block the new page.
+  useEffect(() => {
+    const dialog = ref.current;
+    return () => dialog?.close();
+  }, []);
+
   return (
     <dialog
       ref={ref}

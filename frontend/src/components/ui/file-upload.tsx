@@ -9,13 +9,20 @@ export function FileUpload({
   hint,
   accept,
   name,
+  disabled,
+  multiple,
   onSelect,
+  onFiles,
 }: {
   label: string;
   hint?: string;
   accept?: string;
   name?: string;
+  disabled?: boolean;
+  multiple?: boolean;
   onSelect?: (file: File | null) => void;
+  /** Every chosen file, together with `multiple`. */
+  onFiles?: (files: File[]) => void;
 }) {
   const t = useTranslations("ui");
   const id = useId();
@@ -31,13 +38,16 @@ export function FileUpload({
           type="file"
           name={name}
           accept={accept}
+          multiple={multiple}
+          disabled={disabled}
           aria-labelledby={`${id}-label ${id}-file`}
           aria-describedby={hint ? `${id}-hint` : undefined}
           className="sr-only"
           onChange={(event) => {
-            const file = event.target.files?.[0] ?? null;
-            setFileName(file?.name ?? null);
-            onSelect?.(file);
+            const files = [...(event.target.files ?? [])];
+            setFileName(files.map(({ name }) => name).join(", ") || null);
+            onSelect?.(files[0] ?? null);
+            onFiles?.(files);
           }}
         />
         <Icon name="upload" size={20} />

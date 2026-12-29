@@ -12,6 +12,7 @@ export default function AdminPreview() {
       subtitle={t("admin")}
       section="Overview"
       title="Design system"
+      hotline="[HOTLINE NUMBER]"
       user={{ name: "Sample admin", role: "Super admin", initials: "SA" }}
       groups={[
         {

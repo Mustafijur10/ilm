@@ -5,7 +5,16 @@ import { cn } from "@/lib/cn";
 
 type Tab = { id: string; label: string; content: ReactNode };
 
-export function Tabs({ label, tabs }: { label: string; tabs: Tab[] }) {
+/** `fill` stretches the tabs over the full width. */
+export function Tabs({
+  label,
+  tabs,
+  fill = false,
+}: {
+  label: string;
+  tabs: Tab[];
+  fill?: boolean;
+}) {
   const baseId = useId();
   const [active, setActive] = useState(tabs[0]?.id);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
@@ -28,7 +37,10 @@ export function Tabs({ label, tabs }: { label: string; tabs: Tab[] }) {
       <div
         role="tablist"
         aria-label={label}
-        className="flex max-w-full gap-1 self-start overflow-x-auto rounded-xl border border-line bg-surface p-1"
+        className={cn(
+          "flex max-w-full gap-1 overflow-x-auto rounded-xl border border-line bg-surface p-1",
+          !fill && "self-start",
+        )}
       >
         {tabs.map((tab, index) => {
           const selected = tab.id === active;
@@ -48,6 +60,7 @@ export function Tabs({ label, tabs }: { label: string; tabs: Tab[] }) {
               onKeyDown={(event) => onKeyDown(event, index)}
               className={cn(
                 "min-h-10 rounded-[10px] px-4 text-sm font-bold whitespace-nowrap",
+                fill && "flex-1",
                 selected ? "bg-primary text-on-primary" : "text-muted",
               )}
             >

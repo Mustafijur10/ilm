@@ -3,6 +3,7 @@ import type { SVGProps } from "react";
 /** Line icons taken from the ILM design. */
 export const ICONS = {
   menu: "M4 7h16M4 12h16M4 17h16",
+  logout: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9",
   close: "M6 6l12 12M18 6 6 18",
   search: "m20 20-3.5-3.5M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0z",
   bell: "M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0",
@@ -33,6 +34,8 @@ export const ICONS = {
     "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5",
   settings:
     "M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6",
+  play: "M7 5l12 7-12 7z",
+  pause: "M8 5v14M16 5v14",
   calendar: "M3 5h18v16H3zM3 10h18M8 3v4M16 3v4",
   user: "M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
 } as const;

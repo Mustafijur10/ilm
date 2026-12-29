@@ -1,5 +1,27 @@
 # ILM: full build plan
 
+## Step list: done and not done
+
+16 of 17 done. ✅ = done, ⬜ = not done. Details are in section 9.
+
+- ✅ Step 1: Project setup
+- ✅ Step 2: Design system and layouts
+- ✅ Step 3: Accounts, login and roles
+- ✅ Step 4: Areas, categories and settings
+- ✅ Step 5: Tutor profiles and verification
+- ✅ Step 6: Notifications
+- ✅ Step 7: Tutor search and public profiles
+- ✅ Step 8: Requirements, matching and demos
+- ✅ Step 9: Payments
+- ✅ Step 10: Placements, fees and reviews
+- ✅ Step 11: Website content and safety. First launch
+- ✅ Step 12: Classrooms and enrolment
+- ✅ Step 13: Live room, recordings and payouts
+- ✅ Step 14: Online academy for families abroad
+- ✅ Step 15: Consultancy
+- ✅ Step 16: Finance, marketing and full dashboard
+- ⬜ Step 17: Final checks and full launch (working on it now)
+
 Website, dashboards and admin panel for the ILM tutor marketplace.
 Source design: the "Tutor Marketplace — Website & Admin Design" canvas.
 Written 27 December 2026.
@@ -86,7 +108,7 @@ Work can start with the suggested answers. Confirm each one before the step show
 | # | Question | Suggested answer | Before step |
 |---|---|---|---|
 | 1 | Which logo? The design has 20 options | You choose | 2 |
-| 2 | Default language? | Bangla, with an English switch | 2 |
+| 2 | Default language? | Bangla, with an English switch. Web addresses never contain the language | 2 |
 | 3 | How do we know a tutor received the first salary? The fee is due 7 days after it, but reminders count from the start date | Tutor taps "I received my salary" and the guardian confirms. With no answer by day 35, a coordinator calls | 10 |
 | 4 | Reminder days differ: Settings says 25, 35, 40; the dues page shows 35, 40 | Use 25, 35, 40, pause at 45, all editable | 10 |
 | 5 | First class is free, but login is only sent after payment. How does a trial student get in? | Trial student verifies by OTP and gets access to one class only | 12 |
@@ -366,7 +388,7 @@ JoinSteps and PaymentFlow are explanation diagrams. They guide the backend and n
 | Payment result | `/checkout/[order]/result` | Checkout | `GET /orders/{ref}` |
 | Live class room | `/room/class/[session]` | LiveRoom | `POST /class-sessions/{id}/join` |
 | Consultation room | `/room/consult/[booking]` | missing | `POST /consult-bookings/{id}/join` |
-| Notifications | `/notifications` | missing | `GET /notifications` |
+| Notifications, download my data, delete my account | `/notifications` | missing | `GET /notifications`, `GET /auth/my-data` |
 
 ### 8.7 Admin panel
 
@@ -419,114 +441,130 @@ All admin APIs start with `/api/v1/admin` and check permissions on the server.
 
 #### Step 3. Accounts, login and roles
 
-- [ ] **Backend:** users, roles, OTP, login, reset, account review states, login lock, audit log
-- [ ] SMS connection with a fake sender for local work
-- [ ] **Frontend:** all seven login pages, admin login, page protection by role
+- [x] **Backend:** users, roles, OTP, login, reset, account review states, login lock, audit log
+- [x] SMS connection with a fake sender for local work
+- [x] **Frontend:** all seven login pages, admin login, page protection by role
+- [x] New user approvals page, moved here from step 5 so accounts can be approved
+- Left for later: auto-approve setting (step 4), "Call me instead" and welcome call tracking (step 6)
 - **Done when:** a person can register, verify, wait for approval and log in, and cannot open another role's pages.
 
 #### Step 4. Areas, categories and settings
 
-- [ ] **Backend:** catalog tables, settings, fee slabs, packages; sample data for Dhaka
-- [ ] **Frontend admin:** areas and categories; settings and roles
+- [x] **Backend:** catalog tables, settings, fee slabs, packages; sample data for Dhaka
+- [x] **Frontend admin:** areas and categories; settings and roles
+- Later: logo and brand uploads, the Payments & SMS tab and the default-language choice (step 17), waitlist numbers (step 8)
 - **Done when:** changing a fee in admin changes the API answer without a code change.
 
 ### Part B: Home tuition
 
 #### Step 5. Tutor profiles and verification
 
-- [ ] **Backend:** profile, subjects, areas, weekly hours, private uploads, five levels, time-limited document links, log of every view
-- [ ] **Frontend:** become a tutor, profile, verification uploads
-- [ ] **Frontend admin:** new user approvals; tutors and verification
+- [x] **Backend:** profile, subjects, areas, weekly hours, private uploads, five levels, time-limited document links, log of every view
+- [x] **Frontend:** become a tutor, profile, verification uploads
+- [x] **Frontend admin:** tutors and verification
+- Level 5 (trusted) is earned from placements, so it comes with step 10
 - **Done when:** a tutor uploads an NID, staff approve it, the badge appears, and every document view is logged.
 
 #### Step 6. Notifications
 
-- [ ] **Backend:** message templates in two languages, SMS, email and in-app, delivery log, retry, fallback from SMS to email
-- [ ] **Frontend:** notification bell and page
+- [x] **Backend:** message templates in two languages, SMS, email and in-app, delivery log, retry, fallback from SMS to email
+- [x] **Frontend:** notification bell and page
+- Message texts live in `backend/lang/{en,bn}/notices.php`, not in a table. New messages show when a page is opened
 - **Done when:** one event reaches a user by SMS and in the app, and a failed SMS falls back to email.
 
 #### Step 7. Tutor search and public profiles
 
-- [ ] **Backend:** filters for area, class, subject, curriculum, gender, salary, mode, days and level; match percentage; sorting
-- [ ] **Frontend:** find tutors, area pages, tutor profile
+- [x] **Backend:** filters for area, class, subject, curriculum, gender, salary, mode, days and level; match percentage; sorting
+- [x] **Frontend:** find tutors, area pages, tutor profile
+- Sorting by reviews starts in step 10, when reviews exist. Distances in km need map positions for each area, so "Nearest" compares areas
 - **Done when:** every filter in the design works and no phone number appears in any public API answer.
 
 #### Step 8. Requirements, matching and demos
 
-- [ ] **Backend:** post a requirement, waitlist, matching score, alerts, apply, shortlist, logged phone reveal, demo booking
-- [ ] **Frontend:** post a requirement, guardian dashboard, job board, tutor applications
-- [ ] **Frontend admin:** requirements board and manual match
+- [x] **Backend:** post a requirement, waitlist, matching score, alerts, apply, shortlist, logged phone reveal, demo booking
+- [x] **Frontend:** post a requirement, guardian dashboard, job board, tutor applications
+- [x] **Frontend admin:** requirements board and manual match
+- Alerts go out when a request is published. The waitlist SMS is sent by itself when an area opens
 - **Done when:** a guardian posts, a tutor applies, the guardian shortlists, and both agree a demo.
 
 #### Step 9. Payments
 
-- [ ] **Backend:** one order system for all five payment types; double-entry ledger; receipts as PDF
-- [ ] bKash, Nagad, SSLCommerz, and bank transfer with slip upload
-- [ ] Confirm every payment with the gateway from the server; ignore repeated messages safely
-- [ ] Refunds, coupons, referral credit, daily settlement matching
-- [ ] Assisted matching purchase, with its 48-hour delivery deadline
-- [ ] **Frontend:** checkout and result pages
-- [ ] **Frontend admin:** payments
+- [x] **Backend:** one order system for all five payment types; double-entry ledger; receipts as PDF
+- [x] bKash, Nagad, SSLCommerz, and bank transfer with slip upload
+- [x] Confirm every payment with the gateway from the server; ignore repeated messages safely
+- [x] Refunds, coupons, referral credit, daily settlement matching
+- [x] Assisted matching purchase, with its 48-hour delivery deadline
+- [x] **Frontend:** checkout and result pages
+- [x] **Frontend admin:** payments
+- Built and tested with a practice gateway and imitated gateway answers. Real bKash, Nagad and SSLCommerz accounts still need a small real payment each. Receipts are pages that print or save as PDF
 - **Done when:** paid, failed, pending and refunded cases work in each gateway's test mode, and the ledger always balances.
 
 #### Step 10. Placements, fees and reviews
 
-- [ ] **Backend:** start a placement, lock the fee rate, week-1 check, salary confirmation, reminders, pause on day 45, waivers, replacements, reviews
-- [ ] **Frontend:** my dues, tutor placements, guardian placements and reviews
-- [ ] **Frontend admin:** placements and dues
+- [x] **Backend:** start a placement, lock the fee rate, week-1 check, salary confirmation, reminders, pause on day 45, waivers, replacements, reviews
+- [x] **Frontend:** my dues, tutor placements, guardian placements and reviews
+- [x] **Frontend admin:** placements and dues
 - **Done when:** a test placement moves from day 0 to day 45 with the right reminders, and paying lifts the pause.
 
 #### Step 11. Website content and safety. First launch
 
-- [ ] **Backend:** pages, sections, banners, FAQ, contact messages, reports, suspensions
-- [ ] **Frontend:** home, about, contact, pricing, four policy pages, report forms
-- [ ] **Frontend admin:** banners, website pages, reports and disputes, basic dashboard
-- [ ] SEO: titles, share images, sitemap, structured data
+- [x] **Backend:** pages, sections, banners, FAQ, contact messages, reports, suspensions
+- [x] **Frontend:** home, about, contact, pricing, four policy pages, report forms
+- [x] **Frontend admin:** banners, website pages, reports and disputes, basic dashboard
+- [x] SEO: titles, share images, sitemap, structured data
+- The section 12 checklist also has points only the owner can finish: policies, phone numbers, bank details, SMS sender name
 - **Done when:** the launch checklist in section 12 passes. **Home tuition can go live here.**
 
 ### Part C: Live classes
 
 #### Step 12. Classrooms and enrolment
 
-- [ ] **Backend:** classrooms, batches, seat limits, trials, enrolment, monthly renewal, temporary login, materials, assignments, tests, notes, announcements
-- [ ] Hold a seat during payment so a class cannot be oversold
-- [ ] **Frontend:** live classes, class details, both six-step flows, first login, every student page
-- [ ] **Frontend teacher:** overview, classrooms, one classroom, students, notes, schedule, profile
-- [ ] **Frontend admin:** online classes; enrolments and logins
+- [x] **Backend:** classrooms, batches, seat limits, trials, enrolment, monthly renewal, temporary login, materials, assignments, tests, notes, announcements
+- [x] Hold a seat during payment so a class cannot be oversold
+- [x] **Frontend:** live classes, class details, both six-step flows, first login, every student page
+- [x] **Frontend teacher:** overview, classrooms, one classroom, students, notes, schedule, profile
+- [x] **Frontend admin:** online classes; enrolments and logins
+- Renewal is a reminder with a payment link; bKash and card subscriptions that renew by themselves need real accounts first
 - **Done when:** a new student pays, receives a login, sets a password and sees the class.
 
 #### Step 13. Live room, recordings and payouts
 
-- [ ] **Backend:** LiveKit room access, automatic attendance, recording, chat, monthly payout batches
-- [ ] **Frontend:** live room with camera, microphone, screen share, whiteboard, raise hand, chat, attendance
-- [ ] **Frontend teacher:** earnings and payout method
-- [ ] **Frontend admin:** payout approval, bank file
-- [ ] Test on slow mobile internet and with a full class of 30
+- [x] **Backend:** LiveKit room access, automatic attendance, recording, chat, monthly payout batches
+- [x] **Frontend:** live room with camera, microphone, screen share, whiteboard, raise hand, chat, attendance
+- [x] **Frontend teacher:** earnings and payout method
+- [x] **Frontend admin:** payout approval, bank file
+- [x] Test on slow mobile internet and with a full class of 30
+- Tested with LiveKit on this computer: a class of 30 with picture and sound, no packets lost; and one student on a weak connection (at most 250 kbit/s, 3% of the packets lost), where the picture kept moving and came back after a cut
+- Recording needs LiveKit Egress and cloud storage. It is built, but only tested against imitated answers
 - **Done when:** a full test class runs, attendance is correct, and the teacher's 90% appears in the next payout.
 
 ### Part D: Academy and consultancy
 
 #### Step 14. Online academy for families abroad
 
-- [ ] **Backend:** trials, plans, card renewal in USD, GBP and AED, time zones including clock changes, sessions, progress reports, 75/25 split
-- [ ] **Frontend:** academy page with time converter, family dashboard, plan page
-- [ ] **Frontend admin:** online academy
+- [x] **Backend:** trials, plans, card renewal in USD, GBP and AED, time zones including clock changes, sessions, progress reports, 75/25 split
+- [x] **Frontend:** academy page with time converter, family dashboard, plan page
+- [x] **Frontend admin:** online academy
+- Families pay each month with a link. Exchange rates and the GBP and AED prices are sample values: change them in admin
 - **Done when:** a family in Dubai books a trial, subscribes, and sees the right local time for each class.
 
 #### Step 15. Consultancy
 
-- [ ] **Backend:** consultants, credentials, availability, booking, held payments, reschedule, cancel, no-show, encrypted notes, commission by category
-- [ ] **Frontend:** consultancy page, my consultations, consultant dashboard, private room
-- [ ] **Frontend admin:** consultancy
+- [x] **Backend:** consultants, credentials, availability, booking, held payments, reschedule, cancel, no-show, encrypted notes, commission by category
+- [x] **Frontend:** consultancy page, my consultations, consultant dashboard, private room
+- [x] **Frontend admin:** consultancy
+- Staff see bookings and money, never topics, notes, plans or chats. Chats are deleted after 30 days
 - **Done when:** two people cannot book the same slot, money is released only after completion, and staff cannot read session notes.
 
 ### Part E: Growth and finish
 
 #### Step 16. Finance, marketing and full dashboard
 
-- [ ] **Backend:** profit and loss, expenses, exports, channel tracking, campaigns, waitlist SMS, referral rewards
-- [ ] **Frontend admin:** finance, marketing, dashboard with all charts
-- [ ] Admin top bar search (Ctrl K) across tutors, guardians, phones and IDs, limited by role
+- [x] **Backend:** profit and loss, expenses, exports, channel tracking, campaigns, waitlist SMS, referral rewards
+- [x] **Frontend admin:** finance, marketing, dashboard with all charts
+- [x] Admin top bar search (Ctrl K) across tutors, guardians, phones and IDs, limited by role
+- The guardian's channel is remembered for 30 days in a cookie, named in the privacy policy
+- Automatic checks: 7 backend tests and one full journey in the browser; every test ends with a ledger that balances to zero
 - **Done when:** finance totals match the ledger for a full test month.
 
 #### Step 17. Final checks and full launch
@@ -581,4 +619,4 @@ All admin APIs start with `/api/v1/admin` and check permissions on the server.
 - [ ] At least one area passes the opening gate: 40+ verified tutors, 30%+ female
 - [ ] Staff accounts created with the right roles
 - [ ] Domain, HTTPS, daily backups, error alerts and uptime checks working
-- [ ] Hosting runs Next.js, Laravel, queue workers, scheduler, Redis and MySQL
+- [ ] Hosting runs Next.js, Laravel, queue workers, scheduler, Redis and MySQL. Laravel must run under PHP-FPM with several workers: `php artisan serve` answers one request at a time and is only for development

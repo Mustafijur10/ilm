@@ -6,12 +6,14 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Logo } from "@/components/logo";
 import { Icon, type IconName } from "@/components/ui/icon";
+import { LogoutButton } from "@/features/auth/logout-button";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { company } from "@/lib/company";
+import { formatNumber } from "@/lib/format";
+import { AdminSearch } from "./admin-search";
 
 export type NavItem = {
   href: string;
@@ -28,6 +30,9 @@ type AppShellProps = {
   section: string;
   groups: NavGroup[];
   user: { name: string; role: string; initials: string };
+  hotline: string;
+  /** Notifications that were not opened yet. */
+  unread?: number;
   children: ReactNode;
 };
 
@@ -58,13 +63,13 @@ function useAdminTheme() {
 }
 
 export function AppShell(props: AppShellProps) {
-  const { variant, title, section, user, children } = props;
+  const { variant, title, section, user, unread = 0, children } = props;
+  const locale = useLocale();
   const t = useTranslations("shell");
   const nav = useTranslations("nav");
   const admin = variant === "admin";
   const { theme, toggle } = useAdminTheme();
   const drawer = useRef<HTMLDialogElement>(null);
-  const search = useRef<HTMLInputElement>(null);
 
   // A drawer left open would block the page once the sidebar is back.
   useEffect(() => {
@@ -74,18 +79,6 @@ export function AppShell(props: AppShellProps) {
     return () => wide.removeEventListener("change", close);
   }, []);
 
-  useEffect(() => {
-    if (!admin) return;
-    const onKey = (event: KeyboardEvent) => {
-      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        search.current?.focus();
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [admin]);
-
   const iconButton =
     "flex size-11 flex-none items-center justify-center rounded-xl border border-line-strong bg-surface-2";
 
@@ -94,7 +87,7 @@ export function AppShell(props: AppShellProps) {
       data-theme={admin ? theme : undefined}
       className="flex min-h-screen bg-canvas text-ink"
     >
-      <aside className="sticky top-0 hidden h-screen w-[260px] flex-none overflow-y-auto md:block">
+      <aside className="sticky top-0 hidden h-screen w-[260px] flex-none overflow-y-auto md:block print:hidden">
         <Sidebar {...props} />
       </aside>
       <dialog
@@ -109,7 +102,7 @@ export function AppShell(props: AppShellProps) {
       </dialog>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-line bg-surface px-4 py-3.5 md:px-7">
+        <header className="flex flex-wrap items-center gap-x-4 gap-y-3 border-b border-line bg-surface px-4 py-3.5 md:px-7 print:hidden">
           <button
             type="button"
             aria-label={nav("openMenu")}
@@ -126,19 +119,7 @@ export function AppShell(props: AppShellProps) {
           </div>
           {admin && (
             <>
-              <label className="hidden min-h-11 flex-[0_1_340px] items-center gap-2 rounded-xl border border-line bg-surface-2 px-3.5 text-muted md:flex">
-                <Icon name="search" size={16} />
-                <span className="sr-only">{t("search")}</span>
-                <input
-                  ref={search}
-                  type="search"
-                  placeholder={t("searchHint")}
-                  className="w-full min-w-0 bg-transparent text-sm text-ink outline-none placeholder:text-muted"
-                />
-                <kbd className="rounded-md border border-line px-1.5 py-0.5 font-sans text-[11px] font-bold whitespace-nowrap">
-                  Ctrl K
-                </kbd>
-              </label>
+              <AdminSearch />
               <button
                 type="button"
                 onClick={toggle}
@@ -154,12 +135,17 @@ export function AppShell(props: AppShellProps) {
           )}
           <Link
             href="/notifications"
-            aria-label={t("notifications")}
-            className={iconButton}
+            aria-label={unread ? t("unread", { count: unread }) : t("notifications")}
+            className={cn(iconButton, "relative")}
           >
             <Icon name="bell" />
+            {unread > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 min-w-5 rounded-full bg-brand-amber px-1 text-center text-[11px] leading-5 font-extrabold text-brand-dark">
+                {unread > 99 ? `${formatNumber(99, locale)}+` : formatNumber(unread, locale)}
+              </span>
+            )}
           </Link>
-          <div className="flex items-center gap-2.5">
+          <div className="hidden items-center gap-2.5 xs:flex">
             <span
               aria-hidden="true"
               className="flex size-10 items-center justify-center rounded-full bg-brand-amber text-sm font-extrabold text-brand-dark"
@@ -171,6 +157,14 @@ export function AppShell(props: AppShellProps) {
               <span className="text-xs text-muted">{user.role}</span>
             </span>
           </div>
+          <LogoutButton
+            to={admin ? "/admin/login" : "/login"}
+            aria-label={t("logout")}
+            title={t("logout")}
+            className={iconButton}
+          >
+            <Icon name="logout" />
+          </LogoutButton>
         </header>
         <main id="content" className="flex flex-col gap-5 p-4 md:p-7">
           {children}
@@ -184,11 +178,16 @@ function Sidebar({
   variant,
   subtitle,
   groups,
+  hotline,
   onNavigate,
 }: AppShellProps & { onNavigate?: () => void }) {
   const t = useTranslations("shell");
   const brand = useTranslations("brand");
-  const pathname = usePathname();
+  // These pages are opened from another page of the menu, which stays marked.
+  const pathname = usePathname()
+    .replace(/^\/admin\/content(?=\/|$)/, "/admin/pages")
+    .replace(/^\/student\/(assignments|tests)(?=\/)/, "/student/classes")
+    .replace(/^\/teacher\/(assignments|tests)(?=\/)/, "/teacher/classrooms");
   const admin = variant === "admin";
 
   // The most specific match wins, so "/admin" is not active on "/admin/tutors".
@@ -255,7 +254,7 @@ function Sidebar({
         <div className="mt-auto rounded-[14px] bg-surface-2 p-3.5 text-[13px] leading-normal">
           <b>{t("help")}</b>
           <p className="text-muted">
-            {t("helpText", { hotline: company.hotline })}
+            {t("helpText", { hotline })}
           </p>
         </div>
       )}

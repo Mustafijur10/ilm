@@ -1,0 +1,440 @@
+
+> frontend@0.1.0 test:e2e:build
+> node tests/build.mjs
+
+
+> frontend@0.1.0 build
+> next build
+
+▲ Next.js 16.5.3 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 158ms
+- Cache Components enabled
+- Partial Prefetching enabled
+- Experiments (use with caution):
+  · proxyClientMaxBodySize: "30mb"
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 9.8s
+  Running TypeScript ...
+  Finished TypeScript in 12.0s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/305) ...
+  Generating static pages using 7 workers (76/305) 
+  Generating static pages using 7 workers (152/305) 
+  Generating static pages using 7 workers (228/305) 
+✓ Generating static pages using 7 workers (305/305) in 29.4s
+  Finalizing page optimization ...
+
+Route (app)                                   Revalidate  Expire
+┌ ○ /_not-found
+├   /[locale]
+│ ├ ◐ /[locale]
+│ ├ ◐ /bn                                             1m      1d
+│ └ ◐ /en                                             1m      1d
+├   /[locale]/[...rest]
+│ ├ ◐ /[locale]/[...rest]
+│ ├ ◐ /bn/[...rest]                                   1m      1d
+│ └ ◐ /en/[...rest]                                   1m      1d
+├   /[locale]/about
+│ ├ ◐ /[locale]/about
+│ ├ ◐ /bn/about                                       1m      1d
+│ └ ◐ /en/about                                       1m      1d
+├   /[locale]/academy
+│ ├ ◐ /[locale]/academy
+│ ├ ◐ /bn/academy                                     1m      1d
+│ └ ◐ /en/academy                                     1m      1d
+├   /[locale]/account/pending
+│ ├ ◐ /[locale]/account/pending
+│ ├ ◐ /bn/account/pending                             1m      1d
+│ └ ◐ /en/account/pending                             1m      1d
+├   /[locale]/admin
+│ ├ ◐ /[locale]/admin
+│ ├ ◐ /bn/admin
+│ └ ◐ /en/admin
+├   /[locale]/admin/academy
+│ ├ ◐ /[locale]/admin/academy
+│ ├ ◐ /bn/admin/academy
+│ └ ◐ /en/admin/academy
+├   /[locale]/admin/access
+│ ├ ◐ /[locale]/admin/access
+│ ├ ◐ /bn/admin/access
+│ └ ◐ /en/admin/access
+├   /[locale]/admin/approvals
+│ ├ ◐ /[locale]/admin/approvals
+│ ├ ◐ /bn/admin/approvals
+│ └ ◐ /en/admin/approvals
+├   /[locale]/admin/banners
+│ ├ ◐ /[locale]/admin/banners
+│ ├ ◐ /bn/admin/banners
+│ └ ◐ /en/admin/banners
+├   /[locale]/admin/catalog
+│ ├ ◐ /[locale]/admin/catalog
+│ ├ ◐ /bn/admin/catalog
+│ └ ◐ /en/admin/catalog
+├   /[locale]/admin/classes
+│ ├ ◐ /[locale]/admin/classes
+│ ├ ◐ /bn/admin/classes
+│ └ ◐ /en/admin/classes
+├   /[locale]/admin/classes/[id]
+│ ├ ◐ /[locale]/admin/classes/[id]
+│ ├ ◐ /bn/admin/classes/[id]
+│ └ ◐ /en/admin/classes/[id]
+├   /[locale]/admin/consultancy
+│ ├ ◐ /[locale]/admin/consultancy
+│ ├ ◐ /bn/admin/consultancy
+│ └ ◐ /en/admin/consultancy
+├   /[locale]/admin/content/[kind]
+│ ├ ◐ /[locale]/admin/content/[kind]
+│ ├ ◐ /bn/admin/content/[kind]
+│ └ ◐ /en/admin/content/[kind]
+├   /[locale]/admin/finance
+│ ├ ◐ /[locale]/admin/finance
+│ ├ ◐ /bn/admin/finance
+│ └ ◐ /en/admin/finance
+├   /[locale]/admin/login
+│ ├ ◐ /[locale]/admin/login
+│ ├ ◐ /bn/admin/login                                 1m      1d
+│ └ ◐ /en/admin/login                                 1m      1d
+├   /[locale]/admin/marketing
+│ ├ ◐ /[locale]/admin/marketing
+│ ├ ◐ /bn/admin/marketing
+│ └ ◐ /en/admin/marketing
+├   /[locale]/admin/messages
+│ ├ ◐ /[locale]/admin/messages
+│ ├ ◐ /bn/admin/messages
+│ └ ◐ /en/admin/messages
+├   /[locale]/admin/pages
+│ ├ ◐ /[locale]/admin/pages
+│ ├ ◐ /bn/admin/pages
+│ └ ◐ /en/admin/pages
+├   /[locale]/admin/pages/[id]
+│ ├ ◐ /[locale]/admin/pages/[id]
+│ ├ ◐ /bn/admin/pages/[id]
+│ └ ◐ /en/admin/pages/[id]
+├   /[locale]/admin/pages/[id]/preview
+│ ├ ◐ /[locale]/admin/pages/[id]/preview
+│ ├ ◐ /bn/admin/pages/[id]/preview                    1m      1d
+│ └ ◐ /en/admin/pages/[id]/preview                    1m      1d
+├   /[locale]/admin/payments
+│ ├ ◐ /[locale]/admin/payments
+│ ├ ◐ /bn/admin/payments
+│ └ ◐ /en/admin/payments
+├   /[locale]/admin/placements
+│ ├ ◐ /[locale]/admin/placements
+│ ├ ◐ /bn/admin/placements
+│ └ ◐ /en/admin/placements
+├   /[locale]/admin/reports
+│ ├ ◐ /[locale]/admin/reports
+│ ├ ◐ /bn/admin/reports
+│ └ ◐ /en/admin/reports
+├   /[locale]/admin/reports/[id]
+│ ├ ◐ /[locale]/admin/reports/[id]
+│ ├ ◐ /bn/admin/reports/[id]
+│ └ ◐ /en/admin/reports/[id]
+├   /[locale]/admin/requirements
+│ ├ ◐ /[locale]/admin/requirements
+│ ├ ◐ /bn/admin/requirements
+│ └ ◐ /en/admin/requirements
+├   /[locale]/admin/requirements/new
+│ ├ ◐ /[locale]/admin/requirements/new
+│ ├ ◐ /bn/admin/requirements/new
+│ └ ◐ /en/admin/requirements/new
+├   /[locale]/admin/settings
+│ ├ ◐ /[locale]/admin/settings
+│ ├ ◐ /bn/admin/settings
+│ └ ◐ /en/admin/settings
+├   /[locale]/admin/tutors
+│ ├ ◐ /[locale]/admin/tutors
+│ ├ ◐ /bn/admin/tutors
+│ └ ◐ /en/admin/tutors
+├   /[locale]/become-a-tutor
+│ ├ ◐ /[locale]/become-a-tutor
+│ ├ ◐ /bn/become-a-tutor                              1m      1d
+│ └ ◐ /en/become-a-tutor                              1m      1d
+├   /[locale]/checkout/[order]
+│ ├ ◐ /[locale]/checkout/[order]
+│ ├ ◐ /bn/checkout/[order]                            1m      1d
+│ └ ◐ /en/checkout/[order]                            1m      1d
+├   /[locale]/checkout/[order]/result
+│ ├ ◐ /[locale]/checkout/[order]/result
+│ ├ ◐ /bn/checkout/[order]/result                     1m      1d
+│ └ ◐ /en/checkout/[order]/result                     1m      1d
+├   /[locale]/checkout/[order]/test
+│ ├ ◐ /[locale]/checkout/[order]/test
+│ ├ ◐ /bn/checkout/[order]/test                       1m      1d
+│ └ ◐ /en/checkout/[order]/test                       1m      1d
+├   /[locale]/classes
+│ ├ ◐ /[locale]/classes
+│ ├ ◐ /bn/classes                                     1m      1d
+│ └ ◐ /en/classes                                     1m      1d
+├   /[locale]/classes/[slug]
+│ ├ ◐ /[locale]/classes/[slug]
+│ ├ ◐ /bn/classes/[slug]                              1m      1d
+│ └ ◐ /en/classes/[slug]                              1m      1d
+├   /[locale]/classes/[slug]/join
+│ ├ ◐ /[locale]/classes/[slug]/join
+│ ├ ◐ /bn/classes/[slug]/join                         1m      1d
+│ └ ◐ /en/classes/[slug]/join                         1m      1d
+├   /[locale]/code-of-conduct
+│ ├ ◐ /[locale]/code-of-conduct
+│ ├ ◐ /bn/code-of-conduct                             1m      1d
+│ └ ◐ /en/code-of-conduct                             1m      1d
+├   /[locale]/consultancy
+│ ├ ◐ /[locale]/consultancy
+│ ├ ◐ /bn/consultancy                                 1m      1d
+│ └ ◐ /en/consultancy                                 1m      1d
+├   /[locale]/consultant
+│ ├ ◐ /[locale]/consultant
+│ ├ ◐ /bn/consultant
+│ └ ◐ /en/consultant
+├   /[locale]/consultant/bookings/[id]
+│ ├ ◐ /[locale]/consultant/bookings/[id]
+│ ├ ◐ /bn/consultant/bookings/[id]
+│ └ ◐ /en/consultant/bookings/[id]
+├   /[locale]/consultant/earnings
+│ ├ ◐ /[locale]/consultant/earnings
+│ ├ ◐ /bn/consultant/earnings
+│ └ ◐ /en/consultant/earnings
+├   /[locale]/consultant/profile
+│ ├ ◐ /[locale]/consultant/profile
+│ ├ ◐ /bn/consultant/profile
+│ └ ◐ /en/consultant/profile
+├   /[locale]/consultations
+│ ├ ◐ /[locale]/consultations
+│ ├ ◐ /bn/consultations
+│ └ ◐ /en/consultations
+├   /[locale]/contact
+│ ├ ◐ /[locale]/contact
+│ ├ ◐ /bn/contact                                     1m      1d
+│ └ ◐ /en/contact                                     1m      1d
+├   /[locale]/design-system/account
+│ ├ ◐ /[locale]/design-system/account
+│ ├ ○ /bn/design-system/account
+│ └ ○ /en/design-system/account
+├   /[locale]/design-system/admin
+│ ├ ◐ /[locale]/design-system/admin
+│ ├ ○ /bn/design-system/admin
+│ └ ○ /en/design-system/admin
+├   /[locale]/family
+│ ├ ◐ /[locale]/family
+│ ├ ◐ /bn/family
+│ └ ◐ /en/family
+├   /[locale]/family/plan
+│ ├ ◐ /[locale]/family/plan
+│ ├ ◐ /bn/family/plan
+│ └ ◐ /en/family/plan
+├   /[locale]/forgot-password
+│ ├ ◐ /[locale]/forgot-password
+│ ├ ◐ /bn/forgot-password                             1m      1d
+│ └ ◐ /en/forgot-password                             1m      1d
+├   /[locale]/guardian
+│ ├ ◐ /[locale]/guardian
+│ ├ ◐ /bn/guardian
+│ └ ◐ /en/guardian
+├   /[locale]/guardian/placements
+│ ├ ◐ /[locale]/guardian/placements
+│ ├ ◐ /bn/guardian/placements
+│ └ ◐ /en/guardian/placements
+├   /[locale]/guardian/requirements/[id]
+│ ├ ◐ /[locale]/guardian/requirements/[id]
+│ ├ ◐ /bn/guardian/requirements/[id]
+│ └ ◐ /en/guardian/requirements/[id]
+├   /[locale]/login
+│ ├ ◐ /[locale]/login
+│ ├ ◐ /bn/login                                       1m      1d
+│ └ ◐ /en/login                                       1m      1d
+├   /[locale]/notifications
+│ ├ ◐ /[locale]/notifications
+│ ├ ◐ /bn/notifications
+│ └ ◐ /en/notifications
+├   /[locale]/pages/[slug]
+│ ├ ◐ /[locale]/pages/[slug]
+│ ├ ◐ /bn/pages/[slug]                                1m      1d
+│ └ ◐ /en/pages/[slug]                                1m      1d
+├   /[locale]/post-requirement
+│ ├ ◐ /[locale]/post-requirement
+│ ├ ◐ /bn/post-requirement                            1m      1d
+│ └ ◐ /en/post-requirement                            1m      1d
+├   /[locale]/pricing
+│ ├ ◐ /[locale]/pricing
+│ ├ ◐ /bn/pricing                                     1m      1d
+│ └ ◐ /en/pricing                                     1m      1d
+├   /[locale]/privacy
+│ ├ ◐ /[locale]/privacy
+│ ├ ◐ /bn/privacy                                     1m      1d
+│ └ ◐ /en/privacy                                     1m      1d
+├   /[locale]/refer
+│ ├ ◐ /[locale]/refer
+│ ├ ◐ /bn/refer
+│ └ ◐ /en/refer
+├   /[locale]/refund-policy
+│ ├ ◐ /[locale]/refund-policy
+│ ├ ◐ /bn/refund-policy                               1m      1d
+│ └ ◐ /en/refund-policy                               1m      1d
+├   /[locale]/register                                1m      1d
+│ ├ ◐ /[locale]/register                              1m      1d
+│ ├ ◐ /bn/register                                    1m      1d
+│ └ ◐ /en/register                                    1m      1d
+├   /[locale]/report
+│ ├ ◐ /[locale]/report
+│ ├ ◐ /bn/report                                      1m      1d
+│ └ ◐ /en/report                                      1m      1d
+├   /[locale]/reset-password
+│ ├ ◐ /[locale]/reset-password
+│ ├ ◐ /bn/reset-password                              1m      1d
+│ └ ◐ /en/reset-password                              1m      1d
+├   /[locale]/room/class/[session]
+│ ├ ◐ /[locale]/room/class/[session]
+│ ├ ◐ /bn/room/class/[session]
+│ └ ◐ /en/room/class/[session]
+├   /[locale]/room/consult/[booking]
+│ ├ ◐ /[locale]/room/consult/[booking]
+│ ├ ◐ /bn/room/consult/[booking]
+│ └ ◐ /en/room/consult/[booking]
+├   /[locale]/set-password
+│ ├ ◐ /[locale]/set-password
+│ ├ ◐ /bn/set-password                                1m      1d
+│ └ ◐ /en/set-password                                1m      1d
+├   /[locale]/student
+│ ├ ◐ /[locale]/student
+│ ├ ◐ /bn/student
+│ └ ◐ /en/student
+├   /[locale]/student/assignments/[id]
+│ ├ ◐ /[locale]/student/assignments/[id]
+│ ├ ◐ /bn/student/assignments/[id]
+│ └ ◐ /en/student/assignments/[id]
+├   /[locale]/student/classes
+│ ├ ◐ /[locale]/student/classes
+│ ├ ◐ /bn/student/classes
+│ └ ◐ /en/student/classes
+├   /[locale]/student/classes/[id]
+│ ├ ◐ /[locale]/student/classes/[id]
+│ ├ ◐ /bn/student/classes/[id]
+│ └ ◐ /en/student/classes/[id]
+├   /[locale]/student/notes
+│ ├ ◐ /[locale]/student/notes
+│ ├ ◐ /bn/student/notes
+│ └ ◐ /en/student/notes
+├   /[locale]/student/payments
+│ ├ ◐ /[locale]/student/payments
+│ ├ ◐ /bn/student/payments
+│ └ ◐ /en/student/payments
+├   /[locale]/student/profile
+│ ├ ◐ /[locale]/student/profile
+│ ├ ◐ /bn/student/profile
+│ └ ◐ /en/student/profile
+├   /[locale]/student/schedule
+│ ├ ◐ /[locale]/student/schedule
+│ ├ ◐ /bn/student/schedule
+│ └ ◐ /en/student/schedule
+├   /[locale]/student/tests/[id]
+│ ├ ◐ /[locale]/student/tests/[id]
+│ ├ ◐ /bn/student/tests/[id]
+│ └ ◐ /en/student/tests/[id]
+├   /[locale]/teach/open-classroom
+│ ├ ◐ /[locale]/teach/open-classroom
+│ ├ ◐ /bn/teach/open-classroom                        1m      1d
+│ └ ◐ /en/teach/open-classroom                        1m      1d
+├   /[locale]/teacher
+│ ├ ◐ /[locale]/teacher
+│ ├ ◐ /bn/teacher
+│ └ ◐ /en/teacher
+├   /[locale]/teacher/academy
+│ ├ ◐ /[locale]/teacher/academy
+│ ├ ◐ /bn/teacher/academy
+│ └ ◐ /en/teacher/academy
+├   /[locale]/teacher/assignments/[id]
+│ ├ ◐ /[locale]/teacher/assignments/[id]
+│ ├ ◐ /bn/teacher/assignments/[id]
+│ └ ◐ /en/teacher/assignments/[id]
+├   /[locale]/teacher/classrooms
+│ ├ ◐ /[locale]/teacher/classrooms
+│ ├ ◐ /bn/teacher/classrooms
+│ └ ◐ /en/teacher/classrooms
+├   /[locale]/teacher/classrooms/[id]
+│ ├ ◐ /[locale]/teacher/classrooms/[id]
+│ ├ ◐ /bn/teacher/classrooms/[id]
+│ └ ◐ /en/teacher/classrooms/[id]
+├   /[locale]/teacher/classrooms/[id]/edit
+│ ├ ◐ /[locale]/teacher/classrooms/[id]/edit
+│ ├ ◐ /bn/teacher/classrooms/[id]/edit
+│ └ ◐ /en/teacher/classrooms/[id]/edit
+├   /[locale]/teacher/classrooms/new
+│ ├ ◐ /[locale]/teacher/classrooms/new
+│ ├ ◐ /bn/teacher/classrooms/new
+│ └ ◐ /en/teacher/classrooms/new
+├   /[locale]/teacher/dues
+│ ├ ◐ /[locale]/teacher/dues
+│ ├ ◐ /bn/teacher/dues
+│ └ ◐ /en/teacher/dues
+├   /[locale]/teacher/earnings
+│ ├ ◐ /[locale]/teacher/earnings
+│ ├ ◐ /bn/teacher/earnings
+│ └ ◐ /en/teacher/earnings
+├   /[locale]/teacher/jobs
+│ ├ ◐ /[locale]/teacher/jobs
+│ ├ ◐ /bn/teacher/jobs
+│ └ ◐ /en/teacher/jobs
+├   /[locale]/teacher/jobs/[id]
+│ ├ ◐ /[locale]/teacher/jobs/[id]
+│ ├ ◐ /bn/teacher/jobs/[id]
+│ └ ◐ /en/teacher/jobs/[id]
+├   /[locale]/teacher/notes
+│ ├ ◐ /[locale]/teacher/notes
+│ ├ ◐ /bn/teacher/notes
+│ └ ◐ /en/teacher/notes
+├   /[locale]/teacher/placements
+│ ├ ◐ /[locale]/teacher/placements
+│ ├ ◐ /bn/teacher/placements
+│ └ ◐ /en/teacher/placements
+├   /[locale]/teacher/profile
+│ ├ ◐ /[locale]/teacher/profile
+│ ├ ◐ /bn/teacher/profile
+│ └ ◐ /en/teacher/profile
+├   /[locale]/teacher/schedule
+│ ├ ◐ /[locale]/teacher/schedule
+│ ├ ◐ /bn/teacher/schedule
+│ └ ◐ /en/teacher/schedule
+├   /[locale]/teacher/students
+│ ├ ◐ /[locale]/teacher/students
+│ ├ ◐ /bn/teacher/students
+│ └ ◐ /en/teacher/students
+├   /[locale]/teacher/tests/[id]
+│ ├ ◐ /[locale]/teacher/tests/[id]
+│ ├ ◐ /bn/teacher/tests/[id]
+│ └ ◐ /en/teacher/tests/[id]
+├   /[locale]/teacher/verification
+│ ├ ◐ /[locale]/teacher/verification
+│ ├ ◐ /bn/teacher/verification
+│ └ ◐ /en/teacher/verification
+├   /[locale]/terms
+│ ├ ◐ /[locale]/terms
+│ ├ ◐ /bn/terms                                       1m      1d
+│ └ ◐ /en/terms                                       1m      1d
+├   /[locale]/tutor/[slug]
+│ ├ ◐ /[locale]/tutor/[slug]
+│ ├ ◐ /bn/tutor/[slug]                                1m      1d
+│ └ ◐ /en/tutor/[slug]                                1m      1d
+├   /[locale]/tutors
+│ ├ ◐ /[locale]/tutors
+│ ├ ◐ /bn/tutors                                      1m      1d
+│ └ ◐ /en/tutors                                      1m      1d
+├   /[locale]/tutors/[area]
+│ ├ ◐ /[locale]/tutors/[area]
+│ ├ ◐ /bn/tutors/[area]                               1m      1d
+│ └ ◐ /en/tutors/[area]                               1m      1d
+├   /[locale]/verify
+│ ├ ◐ /[locale]/verify
+│ ├ ◐ /bn/verify                                      1m      1d
+│ └ ◐ /en/verify                                      1m      1d
+├ ○ /robots.txt
+└ ƒ /sitemap.xml
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)             prerendered as static content
+◐  (Partial Prerender)  prerendered as static HTML with dynamic server-streamed content
+ƒ  (Dynamic)            server-rendered on demand
+

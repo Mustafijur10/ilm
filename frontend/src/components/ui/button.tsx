@@ -8,6 +8,11 @@ const VARIANTS = {
   outline: "border border-line-strong bg-surface text-ink hover:bg-surface-2",
   ghost: "text-ink hover:bg-surface-2",
   danger: "bg-danger-soft text-danger-ink hover:opacity-90",
+  // For coloured banners that look the same in the dark theme.
+  brand: "bg-brand text-white hover:opacity-90",
+  dark: "bg-brand-dark text-white hover:opacity-90",
+  white: "border border-black/10 bg-white text-brand-dark hover:opacity-90",
+  glass: "border border-white/45 bg-white/5 text-white hover:bg-white/10",
 };
 
 const SIZES = {

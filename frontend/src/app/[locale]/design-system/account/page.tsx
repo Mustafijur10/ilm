@@ -12,6 +12,7 @@ export default function AccountPreview() {
       subtitle={t("student")}
       section={t("student")}
       title="Design system"
+      hotline="[HOTLINE NUMBER]"
       user={{ name: "Sample student", role: "Student", initials: "SS" }}
       groups={[
         {

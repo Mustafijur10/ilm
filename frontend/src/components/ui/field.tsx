@@ -104,17 +104,71 @@ export function SelectField({
   );
 }
 
+/** `type="radio"` turns this and Chip into one choice out of a few. */
+type ChoiceProps = { type?: "checkbox" | "radio" } & Omit<ComponentProps<"input">, "type">;
+
 export function Checkbox({
   label,
   className,
+  type = "checkbox",
   ...props
-}: { label: ReactNode } & Omit<ComponentProps<"input">, "type">) {
+}: { label: ReactNode } & ChoiceProps) {
   return (
     <label
       className={cn("flex min-h-11 items-center gap-3 text-sm", className)}
     >
-      <input type="checkbox" className="size-5 flex-none accent-primary" {...props} />
+      <input type={type} className="size-5 flex-none accent-primary" {...props} />
       <span>{label}</span>
+    </label>
+  );
+}
+
+/** An on/off switch. The label can be hidden where a table heading explains it. */
+export function Switch({
+  label,
+  note,
+  hideLabel = false,
+  className,
+  ...props
+}: { label: string; note?: string; hideLabel?: boolean } & Omit<
+  ComponentProps<"input">,
+  "type" | "id"
+>) {
+  const id = useId();
+  return (
+    <div className={cn("flex min-h-11 items-center justify-between gap-4", className)}>
+      <div className={hideLabel ? "sr-only" : undefined}>
+        <label htmlFor={id} className="text-sm font-bold">
+          {label}
+        </label>
+        {note && (
+          <p id={`${id}-note`} className="text-[13px] text-muted">
+            {note}
+          </p>
+        )}
+      </div>
+      <input
+        id={id}
+        type="checkbox"
+        role="switch"
+        aria-describedby={note ? `${id}-note` : undefined}
+        className="relative h-[26px] w-11 flex-none cursor-pointer appearance-none rounded-full bg-line-strong transition before:absolute before:top-[3px] before:left-[3px] before:size-5 before:rounded-full before:bg-white before:transition-transform checked:bg-primary checked:before:translate-x-[18px] disabled:cursor-not-allowed disabled:opacity-50"
+        {...props}
+      />
+    </div>
+  );
+}
+
+/** One choice out of many, shown as a pill. */
+export function Chip({
+  label,
+  type = "checkbox",
+  ...props
+}: { label: string } & ChoiceProps) {
+  return (
+    <label className="inline-flex min-h-10 cursor-pointer items-center rounded-full border border-line-strong bg-surface px-3.5 text-sm font-semibold has-checked:border-primary has-checked:bg-primary has-checked:text-on-primary has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent has-disabled:cursor-not-allowed has-disabled:opacity-50">
+      <input type={type} className="sr-only" {...props} />
+      {label}
     </label>
   );
 }

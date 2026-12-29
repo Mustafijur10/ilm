@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Logo } from "@/components/logo";
 import { ButtonLink } from "@/components/ui/button";
@@ -19,43 +19,62 @@ const LINKS = [
   { href: "/about", key: "about" },
 ] as const;
 
+type NavLinksProps = { className: string; onNavigate: () => void };
+
+function Links({ className, onNavigate, pathname }: NavLinksProps & { pathname?: string }) {
+  const t = useTranslations("nav");
+  return LINKS.map(({ href, key }) => {
+    const active = pathname === href || pathname?.startsWith(`${href}/`);
+    return (
+      <Link
+        key={href}
+        href={href}
+        aria-current={active ? "page" : undefined}
+        onClick={onNavigate}
+        className={cn(
+          "rounded-[10px] font-semibold",
+          active ? "bg-primary-soft text-primary-ink" : "text-ink/85",
+          className,
+        )}
+      >
+        {t(key)}
+      </Link>
+    );
+  });
+}
+
+function LinksHere(props: NavLinksProps) {
+  return <Links {...props} pathname={usePathname()} />;
+}
+
+/** Pages made in advance, like tutor profiles, learn their address only in the browser. */
+function NavLinks(props: NavLinksProps) {
+  return (
+    <Suspense fallback={<Links {...props} />}>
+      <LinksHere {...props} />
+    </Suspense>
+  );
+}
+
 export function SiteHeader() {
   const t = useTranslations("nav");
   const brand = useTranslations("brand");
-  const pathname = usePathname();
   const [open, setOpen] = useState(false);
-
-  const links = (className: string) =>
-    LINKS.map(({ href, key }) => {
-      const active = pathname === href || pathname.startsWith(`${href}/`);
-      return (
-        <Link
-          key={href}
-          href={href}
-          aria-current={active ? "page" : undefined}
-          onClick={() => setOpen(false)}
-          className={cn(
-            "rounded-[10px] font-semibold",
-            active ? "bg-primary-soft text-primary-ink" : "text-ink/85",
-            className,
-          )}
-        >
-          {t(key)}
-        </Link>
-      );
-    });
+  const links = (className: string) => (
+    <NavLinks className={className} onNavigate={() => setOpen(false)} />
+  );
 
   return (
-    <header className="border-b border-line bg-surface">
-      <div className="page-width flex flex-wrap items-center gap-x-8 gap-y-3 py-3.5">
+    <header className="print:hidden border-b border-line bg-surface">
+      <div className="page-width flex flex-wrap items-center gap-x-5 gap-y-3 xl:gap-x-6 py-3.5">
         <Link href="/" aria-label={brand("home")}>
           <Logo subtitle={brand("tagline")} />
         </Link>
         <nav
           aria-label={t("main")}
-          className="hidden flex-1 flex-wrap gap-1 md:flex"
+          className="hidden flex-1 flex-wrap gap-y-1 md:flex"
         >
-          {links("p-2.5 text-sm")}
+          {links("px-2 py-2.5 text-sm whitespace-nowrap")}
         </nav>
         <div className="ml-auto flex items-center gap-2.5">
           <LanguageSwitch className="hidden md:block" />

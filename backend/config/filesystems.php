@@ -33,7 +33,8 @@ return [
         'local' => [
             'driver' => 'local',
             'root' => storage_path('app/private'),
-            'serve' => true,
+            // Private files leave only through our own checked and logged links.
+            'serve' => false,
             'throw' => false,
             'report' => false,
         ],

@@ -14,17 +14,23 @@ return new class extends Migration
         Schema::create('users', function (Blueprint $table) {
             $table->id();
             $table->string('name');
-            $table->string('email')->unique();
-            $table->timestamp('email_verified_at')->nullable();
+            // International format, e.g. +8801712345678. One number is one account.
+            $table->string('phone', 20)->unique();
+            $table->timestamp('phone_verified_at')->nullable();
+            $table->string('email')->nullable()->unique();
             $table->string('password');
             $table->rememberToken();
+            $table->string('status', 20)->index();
+            $table->timestamp('approved_at')->nullable();
+            $table->string('gender', 10)->nullable();
+            // Empty for people outside Bangladesh.
+            $table->unsignedBigInteger('area_id')->nullable()->index();
+            $table->string('locale', 5)->default('bn');
+            $table->boolean('must_change_password')->default(false);
+            $table->timestamp('temporary_password_expires_at')->nullable();
+            $table->timestamp('terms_accepted_at')->nullable();
+            $table->string('registration_ip', 45)->nullable()->index();
             $table->timestamps();
-        });
-
-        Schema::create('password_reset_tokens', function (Blueprint $table) {
-            $table->string('email')->primary();
-            $table->string('token');
-            $table->timestamp('created_at')->nullable();
         });
 
         Schema::create('sessions', function (Blueprint $table) {
@@ -43,7 +49,6 @@ return new class extends Migration
     public function down(): void
     {
         Schema::dropIfExists('users');
-        Schema::dropIfExists('password_reset_tokens');
         Schema::dropIfExists('sessions');
     }
 };

@@ -1,3 +1,13 @@
+/** "Nusrat Jahan" becomes "NJ". Works for Bangla letters with vowel signs too. */
+export function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => [...new Intl.Segmenter().segment(word)][0]?.segment ?? "")
+    .join("")
+    .toUpperCase();
+}
+
 /** Money is stored in the smallest unit (poisha, cents), as in the API. */
 export function formatMoney(
   minorUnits: number,
@@ -9,7 +19,7 @@ export function formatMoney(
 
   if (currency === "BDT") {
     const digits = formatNumber(Math.abs(amount), locale, whole ? 0 : 2);
-    return `${amount < 0 ? "− " : ""}৳${digits}`;
+    return `${amount < 0 ? "−\u00a0" : ""}৳${digits}`;
   }
 
   return new Intl.NumberFormat("en-US", { style: "currency", currency }).format(
