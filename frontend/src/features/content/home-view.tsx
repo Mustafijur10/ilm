@@ -363,7 +363,7 @@ export async function HomeView({ page }: { page: PageContent }) {
                 {text}{" "}
                 {prices.length > 0 &&
                   t("academy.price", {
-                    price: formatMoney(Math.min(...prices), "USD", locale),
+                    price: formatMoney(Math.min(...prices), "BDT", locale),
                   })}
               </p>
               <div className="mt-1 flex flex-wrap gap-3">

@@ -1,6 +1,6 @@
 import type { Role } from "@/lib/session";
 
-export type Currency = "BDT" | "USD" | "GBP" | "AED";
+export type Currency = "BDT";
 export type Method = "bkash" | "nagad" | "card" | "bank" | "cash";
 export type PaymentStatus = "started" | "checking" | "paid" | "failed" | "expired";
 export type OrderKind = "matching" | "placement_fee" | "class_month" | "class_listing" | "academy_month" | "consultation";

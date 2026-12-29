@@ -142,7 +142,7 @@ export function RefundAction({
           {deciding ? (
             <>
               <TextField
-                label={`${t("refundAmount")} (${refund.currency})`}
+                label={`${t("refundAmount")} (৳)`}
                 name="amount"
                 type="number"
                 step="0.01"

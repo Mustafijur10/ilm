@@ -46,7 +46,7 @@ function enrolment(TutorProfile $tutor, array $changes = []): array
     return [
         'name' => 'Nazmul Huda', 'phone' => '+971501234567', 'locale' => 'en', 'student_name' => 'Zayan', 'student_age' => 8,
         'country' => 'AE', 'timezone' => 'Asia/Dubai', 'academy_course_id' => AcademyCourse::value('id'),
-        'academy_plan_id' => AcademyPlan::firstWhere('classes', 8)->id, 'currency' => 'USD', 'tutor_profile_id' => $tutor->id,
+        'academy_plan_id' => AcademyPlan::firstWhere('classes', 8)->id, 'tutor_profile_id' => $tutor->id,
         'meeting_link' => 'https://meet.google.com/abc-defg-hij', 'times' => [['weekday' => 1, 'starts_at' => '18:00'], ['weekday' => 4, 'starts_at' => '18:00']], ...$changes,
     ];
 }
@@ -74,7 +74,7 @@ function academyStudent(array $changes = []): AcademySubscription
 }
 
 test('a family in Dubai books a trial, subscribes and sees its own time', function (): void {
-    $this->getJson('/api/v1/academy')->assertOk()->assertJsonCount(6, 'data.courses')->assertJsonPath('data.plans.1.prices.USD', 4000);
+    $this->getJson('/api/v1/academy')->assertOk()->assertJsonCount(6, 'data.courses')->assertJsonPath('data.plans.1.price_minor', 480000);
     $this->postJson('/api/v1/academy/trials', trialForm(['timezone' => 'Europe/London']))->assertJsonValidationErrors('timezone');
     $this->postJson('/api/v1/academy/trials', trialForm())->assertCreated();
     $this->postJson('/api/v1/academy/trials', trialForm())->assertStatus(409)->assertJsonPath('code', 'trial_requested');
@@ -96,14 +96,14 @@ test('a family in Dubai books a trial, subscribes and sees its own time', functi
 
     $subscription->user->forceFill(['must_change_password' => false])->save();
     $order = payAcademy($subscription);
-    expect($order)->currency->toBe('USD')->total_minor->toBe(3000);
+    expect($order)->currency->toBe('BDT')->total_minor->toBe(360000);
     $first = $this->getJson('/api/v1/family/academy')->assertOk()->assertJsonPath('data.students.0.left', 8)->assertJsonCount(8, 'data.students.0.next')->json('data.students.0.next.0.starts_at');
     // The next Thursday at 18:00 in Dubai.
     expect(CarbonImmutable::parse($first)->setTimezone('Asia/Dubai')->format('D H:i'))->toBe('Thu 18:00');
 });
 
 test('classes keep the time of the family when clocks change', function (): void {
-    $subscription = academyStudent(['country' => 'GB', 'timezone' => 'Europe/London', 'currency' => 'GBP', 'phone' => '+447911123456']);
+    $subscription = academyStudent(['country' => 'GB', 'timezone' => 'Europe/London', 'phone' => '+447911123456']);
     $times = $subscription->sessions()->orderBy('starts_at')->get();
     // The clocks in London change on 28 March 2027.
     expect($times->map(fn (AcademySession $session): string => $session->starts_at->setTimezone('Europe/London')->format('H:i'))->unique()->all())->toBe(['18:00'])
@@ -114,7 +114,7 @@ test('money is earned class by class and split 75 to 25', function (): void {
     $subscription = academyStudent();
     $ledger = app(Ledger::class);
     $teacher = $subscription->tutorProfile->user;
-    expect($ledger->balance(Account::AcademyHeld, 'USD'))->toBe(-3000)->and($ledger->balance(Account::TeacherShare, userId: $teacher->id))->toBe(0);
+    expect($ledger->balance(Account::AcademyHeld))->toBe(-360000)->and($ledger->balance(Account::TeacherShare, userId: $teacher->id))->toBe(0);
     [$one, $two, $three] = $subscription->sessions()->orderBy('starts_at')->limit(3)->get()->all();
 
     academyUser($teacher);
@@ -123,9 +123,9 @@ test('money is earned class by class and split 75 to 25', function (): void {
     $this->getJson('/api/v1/teacher/academy')->assertJsonCount(3, 'data.to_mark');
     $this->postJson("/api/v1/teacher/academy/classes/{$one->id}/mark", ['status' => 'done', 'note' => 'Learned three letters.'])->assertNoContent();
     $this->postJson("/api/v1/teacher/academy/classes/{$one->id}/mark", ['status' => 'done'])->assertStatus(409);
-    // One class is $3.75, at ৳120 = ৳450.
+    // One class is ৳450.
     expect($ledger->balance(Account::TeacherShare, userId: $teacher->id))->toBe(-33750)->and($ledger->balance(Account::AcademyIncome))->toBe(-11250)
-        ->and($ledger->balance(Account::AcademyHeld, 'USD'))->toBe(-2625);
+        ->and($ledger->balance(Account::AcademyHeld))->toBe(-315000);
 
     // The student did not come: the class counts. The teacher did not come: it is given again.
     $this->postJson("/api/v1/teacher/academy/classes/{$two->id}/mark", ['status' => 'missed'])->assertNoContent();
@@ -148,8 +148,8 @@ test('a family cancels one class in time, and stops with a refund of the unused 
     app(Subscriptions::class)->mark($sessions[0], 'done', null);
 
     $this->postJson("/api/v1/family/students/{$subscription->id}/stop", ['refund' => true])->assertNoContent();
-    expect(Refund::sole()->amount_minor)->toBe(2625)->and($subscription->refresh()->status)->toBe('ended')
-        ->and($subscription->sessions()->where('status', 'planned')->count())->toBe(0)->and(app(Ledger::class)->balance(Account::AcademyHeld, 'USD'))->toBe(0);
+    expect(Refund::sole()->amount_minor)->toBe(315000)->and($subscription->refresh()->status)->toBe('ended')
+        ->and($subscription->sessions()->where('status', 'planned')->count())->toBe(0)->and(app(Ledger::class)->balance(Account::AcademyHeld))->toBe(0);
     academyUser(person(Role::Family));
     $this->postJson("/api/v1/family/students/{$subscription->id}/stop", ['refund' => true])->assertNotFound();
 });
@@ -195,14 +195,14 @@ test('the teacher writes a monthly report for the family', function (): void {
 test('only finance changes prices, and running students keep theirs', function (): void {
     $subscription = academyStudent();
     $plan = AcademyPlan::firstWhere('classes', 8);
-    $change = [...$plan->only(['name_en', 'name_bn', 'classes', 'minutes', 'is_popular', 'is_active']), 'prices' => ['USD' => 3500, 'GBP' => 2800, 'AED' => 12800]];
+    $change = [...$plan->only(['name_en', 'name_bn', 'classes', 'minutes', 'is_popular', 'is_active']), 'price_minor' => 420000];
     academyUser(person(Role::Operations));
     $this->putJson("/api/v1/admin/academy/plans/{$plan->id}", $change)->assertForbidden();
     academyUser(person(Role::Finance));
     $this->putJson("/api/v1/admin/academy/plans/{$plan->id}", $change)->assertNoContent();
-    expect(collect($this->getJson('/api/v1/pricing')->json('data.packages'))->firstWhere('slug', 'academy-2-days')['price_minor'])->toBe(3500);
+    expect(collect($this->getJson('/api/v1/pricing')->json('data.packages'))->firstWhere('slug', 'academy-2-days')['price_minor'])->toBe(420000);
     $this->getJson('/api/v1/admin/academy/plans')->assertOk()->assertJsonCount(3, 'data.plans');
-    expect($plan->refresh()->prices['USD'])->toBe(3500)->and($subscription->refresh()->price_minor)->toBe(3000);
+    expect($plan->refresh()->price_minor)->toBe(420000)->and($subscription->refresh()->price_minor)->toBe(360000);
     $this->postJson('/api/v1/admin/academy/students', enrolment(TutorProfile::factory()->create(['level' => 3])))->assertForbidden();
     expect(User::firstWhere('phone', '+971501234567')->name)->toBe('Nazmul Huda');
 });

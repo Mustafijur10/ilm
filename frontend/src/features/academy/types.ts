@@ -1,9 +1,6 @@
 import type { Time } from "@/features/classes/types";
 import type { Currency } from "@/features/checkout/types";
 
-export const CURRENCIES = ["USD", "GBP", "AED"] as const;
-export type PlanCurrency = (typeof CURRENCIES)[number];
-export type Prices = Record<PlanCurrency, number>;
 /** Country code to the clocks used there. */
 export type Zones = Record<string, string[]>;
 
@@ -14,7 +11,7 @@ export type Plan = {
   days_per_week: number;
   classes: number;
   minutes: number;
-  prices: Prices;
+  price_minor: number;
   features: string[];
   is_popular: boolean;
 };
@@ -27,7 +24,7 @@ export type Subscription = {
   country: string;
   timezone: string;
   meeting_link: string;
-  currency: Exclude<Currency, "BDT">;
+  currency: Currency;
   price_minor: number;
   classes: number;
   minutes: number;

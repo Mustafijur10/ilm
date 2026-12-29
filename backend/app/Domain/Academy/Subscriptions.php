@@ -29,8 +29,8 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 
 /**
- * Families pay for a month of classes in their own currency. ILM holds that money and
- * earns it class by class: then the teacher's part is booked in taka. So classes that
+ * Families pay for a month of classes in advance. ILM holds that money and
+ * earns it class by class: then the teacher's part is booked. So classes that
  * did not happen can be carried over or refunded, and a new teacher gets the right part.
  */
 final readonly class Subscriptions implements Sale
@@ -49,7 +49,7 @@ final readonly class Subscriptions implements Sale
     /**
      * Staff enrol a student after the trial. The family gets a login when it has none.
      *
-     * @param  array{name: string, phone: string, email?: string|null, student_name: string, student_age: int, academy_course_id: int, country: string, timezone: string, currency: string, meeting_link: string, times: list<array{weekday: int, starts_at: string}>, locale: string}  $data
+     * @param  array{name: string, phone: string, email?: string|null, student_name: string, student_age: int, academy_course_id: int, country: string, timezone: string, meeting_link: string, times: list<array{weekday: int, starts_at: string}>, locale: string}  $data
      */
     public function enrol(array $data, AcademyPlan $plan, TutorProfile $tutor, ?AcademyTrial $trial): AcademySubscription
     {
@@ -67,7 +67,7 @@ final readonly class Subscriptions implements Sale
                 'user_id' => $user->id, 'academy_trial_id' => $trial?->id, 'academy_course_id' => $data['academy_course_id'],
                 'academy_plan_id' => $plan->id, 'tutor_profile_id' => $tutor->id, 'student_name' => $data['student_name'],
                 'student_age' => $data['student_age'], 'country' => $data['country'], 'timezone' => $data['timezone'],
-                'meeting_link' => $data['meeting_link'], 'currency' => $data['currency'], 'price_minor' => $plan->prices[$data['currency']],
+                'meeting_link' => $data['meeting_link'], 'currency' => 'BDT', 'price_minor' => $plan->price_minor,
                 'classes' => $plan->classes, 'minutes' => $plan->minutes,
                 'teacher_percent' => 100 - $this->settings->get('fees.academy_share_percent'), 'status' => 'waiting',
             ]);
@@ -159,7 +159,7 @@ final readonly class Subscriptions implements Sale
         $this->plan($subscription);
     }
 
-    /** Held in the family's currency until the classes take place. */
+    /** Held until the classes take place. */
     public function split(Order $order, int $amountMinor): array
     {
         return [new Share(Account::AcademyHeld, $amountMinor)];
@@ -360,18 +360,14 @@ final readonly class Subscriptions implements Sale
         return true;
     }
 
-    /** The held money becomes the income of ILM and the teacher, in taka. */
+    /** The held money becomes the income of ILM and the teacher. */
     private function earn(AcademySession $session, AcademyPeriod $period, int $worth): void
     {
-        $taka = intdiv($worth * $period->rate, 100);
-        $teacher = intdiv($taka * $period->teacher_percent, 100);
-        $this->ledger->post('academy_class', "academy:{$session->id}:held", $period->currency, [
-            [Account::AcademyHeld, $worth, null], [Account::Exchange, -$worth, null],
-        ]);
-        $this->ledger->post('academy_class', "academy:{$session->id}:earned", 'BDT', [
-            [Account::Exchange, $taka, null],
+        $teacher = intdiv($worth * $period->teacher_percent, 100);
+        $this->ledger->post('academy_class', "academy:{$session->id}", $period->currency, [
+            [Account::AcademyHeld, $worth, null],
             [Account::TeacherShare, -$teacher, $session->tutorProfile->user_id],
-            [Account::AcademyIncome, $teacher - $taka, null],
+            [Account::AcademyIncome, $teacher - $worth, null],
         ]);
     }
 
@@ -379,7 +375,7 @@ final readonly class Subscriptions implements Sale
     {
         $period = $subscription->periods()->create([
             'classes' => $subscription->classes, 'price_minor' => $subscription->price_minor, 'currency' => $subscription->currency,
-            'teacher_percent' => $subscription->teacher_percent, 'rate' => $this->settings->get('academy.'.strtolower($subscription->currency).'_rate'), 'status' => 'unpaid',
+            'teacher_percent' => $subscription->teacher_percent, 'status' => 'unpaid',
         ]);
         $course = $subscription->course;
 

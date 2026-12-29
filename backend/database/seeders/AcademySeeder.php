@@ -34,15 +34,15 @@ class AcademySeeder extends Seeder
         $report = ['Monthly progress report', 'মাসিক অগ্রগতি রিপোর্ট'];
         $teacher = ['Free teacher replacement', 'বিনা খরচে শিক্ষক বদল'];
         $plans = [
-            [2, 8, '২', ['USD' => 3000, 'GBP' => 2400, 'AED' => 11000], [$report, $teacher], false],
-            [3, 12, '৩', ['USD' => 4000, 'GBP' => 3200, 'AED' => 14700], [$report, $teacher, ['Parent check-in call', 'অভিভাবকের সঙ্গে ফোনে আলাপ']], true],
-            [5, 20, '৫', ['USD' => 5000, 'GBP' => 4000, 'AED' => 18400], [['Best for Hifz and exam prep', 'হিফজ ও পরীক্ষার প্রস্তুতির জন্য সেরা'], $report, $teacher], false],
+            [2, 8, '২', 360000, [$report, $teacher], false],
+            [3, 12, '৩', 480000, [$report, $teacher, ['Parent check-in call', 'অভিভাবকের সঙ্গে ফোনে আলাপ']], true],
+            [5, 20, '৫', 600000, [['Best for Hifz and exam prep', 'হিফজ ও পরীক্ষার প্রস্তুতির জন্য সেরা'], $report, $teacher], false],
         ];
 
-        foreach ($plans as $sort => [$days, $classes, $daysBn, $prices, $features, $popular]) {
+        foreach ($plans as $sort => [$days, $classes, $daysBn, $price, $features, $popular]) {
             AcademyPlan::create([
                 'name_en' => "{$days} days a week", 'name_bn' => "সপ্তাহে {$daysBn} দিন", 'days_per_week' => $days, 'classes' => $classes, 'minutes' => 35,
-                'prices' => $prices, 'features_en' => array_column($features, 0), 'features_bn' => array_column($features, 1), 'is_popular' => $popular, 'sort' => $sort,
+                'price_minor' => $price, 'features_en' => array_column($features, 0), 'features_bn' => array_column($features, 1), 'is_popular' => $popular, 'sort' => $sort,
             ]);
         }
     }

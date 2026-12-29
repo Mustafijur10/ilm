@@ -146,6 +146,12 @@
     "text": "This page does not exist or is not ready yet.",
     "home": "Back to home"
   },
+  "problem": {
+    "title": "This page could not open",
+    "text": "Something went wrong on our side. Wait a moment and try again.",
+    "again": "Try again",
+    "home": "Back to home"
+  },
   "ui": {
     "close": "Close",
     "digit": "Digit {n} of {total}",
@@ -3215,7 +3221,7 @@
       "school": "School"
     },
     "plans": "Simple monthly plans",
-    "plansText": "One-to-one classes. Pay by card in USD, GBP or AED. Cancel any month.",
+    "plansText": "One-to-one classes. Pay in taka by card, bKash or Nagad. Cancel any month.",
     "popular": "Most chosen",
     "perMonth": "/ month",
     "classes": "{count} classes a month, {minutes} minutes each",
@@ -3412,7 +3418,7 @@
     "age": "Age",
     "course": "Course",
     "plan": "Plan",
-    "currency": "Pays in",
+    "price": "Price for a month (৳)",
     "times": "Weekly classes, time in {city}",
     "day": "Day",
     "time": "Time",
@@ -3445,11 +3451,8 @@
     "minutes": "Minutes per class",
     "popular": "Mark as most chosen",
     "active": "Show on the website",
-    "rules": "Exchange rates and rules",
+    "rules": "Rules",
     "rule": {
-      "usd_rate": "Taka for 1 USD",
-      "gbp_rate": "Taka for 1 GBP",
-      "aed_rate": "Taka for 1 AED",
       "trial_minutes": "Minutes of a trial",
       "notice_hours": "Hours before a class to cancel free",
       "renew_days": "Days before the end to ask for the next month"

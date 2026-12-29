@@ -58,10 +58,6 @@ final class Settings
             'recording_days' => 90,
         ],
         'academy' => [
-            // Paisa for one dollar, pound or dirham.
-            'usd_rate' => 12000,
-            'gbp_rate' => 15500,
-            'aed_rate' => 3260,
             'trial_minutes' => 30,
             'notice_hours' => 6,
             'renew_days' => 5,
@@ -148,7 +144,6 @@ final class Settings
                 'recording_days' => $days,
             ],
             'academy' => [
-                ...array_fill_keys(['usd_rate', 'gbp_rate', 'aed_rate'], ['required', 'integer', 'between:100,1000000']),
                 'trial_minutes' => ['required', 'integer', 'between:15,90'],
                 'notice_hours' => ['required', 'integer', 'between:1,72'],
                 'renew_days' => ['required', 'integer', 'between:1,14'],

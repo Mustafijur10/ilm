@@ -219,7 +219,7 @@ export function PackagesForm({ packages }: { packages: Pricing["packages"] }) {
             <div key={item.id} className="flex items-end gap-4">
               <div className="flex-1">
                 <TextField
-                  label={`${name} (${item.currency})`}
+                  label={`${name} (৳)`}
                   name={`price-${item.id}`}
                   inputMode="decimal"
                   defaultValue={toText(item.price_minor)}

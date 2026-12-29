@@ -127,7 +127,6 @@ class AcademyController extends Controller
             ...Countries::rules($request->string('country')->value()),
             'academy_course_id' => ['required', 'integer', 'exists:academy_courses,id'],
             'academy_plan_id' => ['required', 'integer', Rule::exists('academy_plans', 'id')->where('is_active', true)],
-            'currency' => ['required', Rule::in(AcademyPlan::CURRENCIES)],
             ...$this->teacherRules(),
             ...$this->timeRules(),
         ]);
@@ -178,16 +177,15 @@ class AcademyController extends Controller
         $data = $request->validate([
             'name_en' => ['required', 'string', 'max:60'], 'name_bn' => ['required', 'string', 'max:60'],
             'classes' => ['required', 'integer', 'between:1,31'], 'minutes' => ['required', 'integer', 'between:20,90'],
-            'prices' => ['required', 'array:'.implode(',', AcademyPlan::CURRENCIES)],
-            ...array_fill_keys(array_map(fn (string $currency): string => "prices.{$currency}", AcademyPlan::CURRENCIES), ['required', 'integer', 'between:100,1000000']),
+            'price_minor' => ['required', 'integer', 'between:100,100000000'],
             'is_popular' => ['required', 'boolean'], 'is_active' => ['required', 'boolean'],
         ]);
-        AuditLog::record('academy.plan_changed', $plan, ['from' => $plan->prices, 'to' => $data['prices']]);
+        AuditLog::record('academy.plan_changed', $plan, ['from' => $plan->price_minor, 'to' => $data['price_minor']]);
         DB::transaction(function () use ($plan, $data): void {
             $plan->update($data);
             // The pricing page and the home page show the same price.
             Package::where('slug', "academy-{$plan->days_per_week}-days")
-                ->update(['price_minor' => $data['prices']['USD'], 'classes_per_month' => $data['classes'], 'is_active' => $data['is_active']]);
+                ->update(['price_minor' => $data['price_minor'], 'classes_per_month' => $data['classes'], 'is_active' => $data['is_active']]);
         });
 
         return response()->noContent();

@@ -50,5 +50,5 @@ test("every part of the website sends the texts its forms need", () => {
     expect(readFileSync(`${APP}/${group}/layout.tsx`, "utf8")).toContain(`<Texts group="${group}">`);
   }
   expect(missing).toEqual([]);
-  expect(filesIn(APP).filter((file) => !groupOf(file))).toEqual([`${APP}/layout.tsx`]);
+  expect(filesIn(APP).filter((file) => !groupOf(file))).toEqual([`${APP}/error.tsx`, `${APP}/layout.tsx`]);
 });

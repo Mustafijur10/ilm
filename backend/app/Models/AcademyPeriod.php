@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /** One paid month: "unpaid", "paid" or "refunded". */
-#[Fillable(['academy_subscription_id', 'classes', 'used', 'returned', 'price_minor', 'currency', 'teacher_percent', 'rate', 'status', 'starts_on', 'ends_on'])]
+#[Fillable(['academy_subscription_id', 'classes', 'used', 'returned', 'price_minor', 'currency', 'teacher_percent', 'status', 'starts_on', 'ends_on'])]
 class AcademyPeriod extends Model
 {
     protected $attributes = ['used' => 0, 'returned' => 0];

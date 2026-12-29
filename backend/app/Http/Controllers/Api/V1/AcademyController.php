@@ -26,7 +26,7 @@ class AcademyController extends Controller
                 'title' => $course->getAttribute("title_{$locale}"), 'body' => $course->getAttribute("body_{$locale}"), 'ages' => $course->getAttribute("ages_{$locale}"),
             ]),
             'plans' => AcademyPlan::where('is_active', true)->orderBy('sort')->orderBy('id')->get()->map(fn (AcademyPlan $plan): array => [
-                ...$plan->only(['id', 'days_per_week', 'classes', 'minutes', 'prices', 'is_popular']),
+                ...$plan->only(['id', 'days_per_week', 'classes', 'minutes', 'price_minor', 'is_popular']),
                 'name' => $plan->getAttribute("name_{$locale}"), 'features' => $plan->getAttribute("features_{$locale}"),
             ]),
             'zones' => Countries::ZONES,

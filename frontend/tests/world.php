@@ -95,12 +95,13 @@ $classroom->sessions()->create(['starts_at' => now()->subDays(2), 'minutes' => 6
 $plan = AcademyPlan::where('classes', 8)->firstOrFail();
 $subscription = app(Subscriptions::class)->enrol([
     'name' => 'Nazmul Huda', 'phone' => '+9715'.random_int(10000000, 99999999), 'locale' => 'en', 'student_name' => 'Zayan', 'student_age' => 8, 'country' => 'AE', 'timezone' => 'Asia/Dubai',
-    'academy_course_id' => AcademyCourse::value('id'), 'currency' => 'USD', 'meeting_link' => 'https://meet.google.com/abc-defg-hij',
+    'academy_course_id' => AcademyCourse::value('id'), 'meeting_link' => 'https://meet.google.com/abc-defg-hij',
     'times' => [['weekday' => 1, 'starts_at' => '18:00'], ['weekday' => 4, 'starts_at' => '18:00']],
 ], $plan, $tutor, null);
-$family = $subscription->user;
-$family->forceFill(['password' => 'password1', 'must_change_password' => false])->save();
 $pay(app(Subscriptions::class)->openOrder($subscription));
+// The payment sent a temporary password, which nobody here can read.
+$family = $subscription->user()->firstOrFail();
+$family->forceFill(['password' => 'password1', 'must_change_password' => false, 'temporary_password_expires_at' => null])->save();
 $subscription->reports()->create(['tutor_profile_id' => $tutor->id, 'month' => now()->format('Y-m'), 'rating' => 4, 'progress' => 'Zayan reads fluently now.', 'next_goals' => 'Longer texts.']);
 
 // Consultancy: one session now, one finished.

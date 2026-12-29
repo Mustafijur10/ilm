@@ -8,10 +8,10 @@ export function initials(name: string): string {
     .toUpperCase();
 }
 
-/** Money is stored in the smallest unit (poisha, cents), as in the API. */
+/** Money is stored in the smallest unit (poisha), as in the API. */
 export function formatMoney(
   minorUnits: number,
-  currency: "BDT" | "USD" | "GBP" | "AED" = "BDT",
+  currency: "BDT" = "BDT",
   locale = "bn",
 ): string {
   const amount = minorUnits / 100;

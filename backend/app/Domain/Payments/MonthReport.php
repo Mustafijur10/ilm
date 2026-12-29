@@ -2,7 +2,6 @@
 
 namespace App\Domain\Payments;
 
-use App\Domain\Settings\Settings;
 use Carbon\CarbonImmutable;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
@@ -10,8 +9,6 @@ use Illuminate\Support\Facades\DB;
 /** Profit and loss, read straight from the ledger. */
 final readonly class MonthReport
 {
-    public function __construct(private Settings $settings) {}
-
     /** The moment a month begins in Bangladesh. */
     public static function start(string $month): CarbonImmutable
     {
@@ -23,8 +20,8 @@ final readonly class MonthReport
     {
         $sums = [];
 
-        foreach ($this->entries($from, $until)->selectRaw('account, currency, sum(amount_minor) as amount')->groupBy('account', 'currency')->get() as $row) {
-            $sums[$row->account] = ($sums[$row->account] ?? 0) + $this->inTaka((int) $row->amount, $row->currency);
+        foreach ($this->entries($from, $until)->selectRaw('account, sum(amount_minor) as amount')->groupBy('account')->get() as $row) {
+            $sums[$row->account] = (int) $row->amount;
         }
 
         $income = array_map(fn (Account $account): int => -($sums[$account->value] ?? 0), $this->keyed(Account::income()));
@@ -49,11 +46,11 @@ final readonly class MonthReport
         }
 
         $rows = $this->entries($first->utc(), null)
-            ->selectRaw("date_format(date_add(ledger_journals.created_at, interval 6 hour), '%Y-%m') as month, account, currency, sum(amount_minor) as amount")
-            ->groupBy('month', 'account', 'currency')->get();
+            ->selectRaw("date_format(date_add(ledger_journals.created_at, interval 6 hour), '%Y-%m') as month, account, sum(amount_minor) as amount")
+            ->groupBy('month', 'account')->get();
 
         foreach ($rows as $row) {
-            $amount = $this->inTaka((int) $row->amount, $row->currency);
+            $amount = (int) $row->amount;
 
             if (isset($months[$row->month])) {
                 in_array($row->account, $income, true) ? $months[$row->month]['revenue_minor'] -= $amount : $months[$row->month]['cost_minor'] += $amount;
@@ -61,12 +58,6 @@ final readonly class MonthReport
         }
 
         return array_values($months);
-    }
-
-    /** Foreign fees at the rate of the settings. Income is always booked in taka. */
-    public function inTaka(int $minor, string $currency): int
-    {
-        return $currency === 'BDT' ? $minor : intdiv($minor * $this->settings->get('academy.'.strtolower($currency).'_rate'), 100);
     }
 
     private function entries(CarbonImmutable $from, ?CarbonImmutable $until): Builder

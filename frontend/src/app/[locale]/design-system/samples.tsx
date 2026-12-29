@@ -38,7 +38,7 @@ export function Samples() {
           note="Sample data"
         />
         <StatCard label="Tutors" value={formatNumber(1284, locale)} />
-        <StatCard label="Academy" value={formatMoney(4000, "USD", locale)} />
+        <StatCard label="Academy" value={formatMoney(480000, "BDT", locale)} />
         <StatCard
           label="Refunded"
           value={formatMoney(-29900, "BDT", locale)}

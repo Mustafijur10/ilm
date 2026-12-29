@@ -41,7 +41,6 @@ test("a family in Dubai books a trial, subscribes and sees its own time", async 
   await staff.getByRole("button", { name: `Enrol the student of ${parent}` }).click();
   dialog = staff.getByRole("dialog");
   await dialog.getByLabel("Student's name").fill("Zayan");
-  await dialog.getByLabel("Pays in").selectOption("USD");
   await dialog.getByRole("button", { name: "+ Add a day" }).click();
   await dialog.getByRole("button", { name: "Enrol and send the login" }).click();
   await expect(dialog).toBeHidden();
@@ -51,10 +50,10 @@ test("a family in Dubai books a trial, subscribes and sees its own time", async 
   await page.goto("/login");
   await logIn(page, phone);
   await expect(page).toHaveURL("/family");
-  await page.getByRole("button", { name: "Pay $30.00 for Zayan" }).click();
+  await page.getByRole("button", { name: "Pay ৳3,600 for Zayan" }).click();
   await expect(page).toHaveURL(/\/checkout\//);
   await page.getByRole("checkbox").check();
-  await page.getByRole("button", { name: "Pay $30.00" }).click();
+  await page.getByRole("button", { name: "Pay ৳3,600" }).click();
   await page.getByRole("link", { name: "Pay successfully" }).click();
   await expect(page.getByRole("heading", { name: "Payment successful" })).toBeVisible();
   await page.goto("/family");
@@ -92,7 +91,7 @@ test("a family in Dubai books a trial, subscribes and sees its own time", async 
   await setLanguage(page, "en", baseURL!);
   await page.goto("/family/plan");
   await page.getByRole("button", { name: "Stop the plan of Zayan" }).click();
-  await page.getByRole("radio", { name: "Stop now and send back $26.25" }).check();
+  await page.getByRole("radio", { name: "Stop now and send back ৳3,150" }).check();
   await page.getByRole("dialog").getByRole("button", { name: "Stop the plan" }).click();
   await expect(page.getByText("Ended", { exact: true })).toBeVisible();
   await staffContext.close();

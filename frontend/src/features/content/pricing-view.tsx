@@ -52,7 +52,8 @@ async function PlanCard({
   return (
     <li
       className={cn(
-        "flex flex-col gap-4 rounded-3xl p-6",
+        // The cards share their rows, so the buttons stay in one line.
+        "row-span-5 grid grid-rows-subgrid gap-4 rounded-3xl p-6",
         best
           ? "bg-brand-dark text-white shadow-[0_24px_50px_rgba(11,40,38,0.22)] ring-2 ring-brand-amber"
           : "border border-line bg-surface",
@@ -281,7 +282,7 @@ export async function PricingView({ page }: { page: PageContent }) {
             id: "guardians",
             label: t("tabs.guardians"),
             content: (
-              <ul className="grid items-start gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                 <PlanCard
                   plan="self"
                   name={t("selfName")}
@@ -300,7 +301,7 @@ export async function PricingView({ page }: { page: PageContent }) {
             label: t("tabs.families"),
             content: (
               <>
-                <ul className="mx-auto grid max-w-[1100px] items-start gap-5 md:grid-cols-3">
+                <ul className="mx-auto grid max-w-[1100px] gap-5 md:grid-cols-3">
                   {plans("academy")}
                 </ul>
                 <p className="mt-5 text-center text-[13px] text-muted">{t("familyNote")}</p>

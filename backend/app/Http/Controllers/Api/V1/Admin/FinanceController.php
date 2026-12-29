@@ -49,8 +49,8 @@ class FinanceController extends Controller
         $paid = (int) Placement::where('fee_status', FeeStatus::Paid)->whereBetween('settled_on', [$day, $day->endOfMonth()->startOfDay()])->sum('fee_minor');
         $overdue = (int) $late->clone()->where('due_on', '<', Placement::today())->sum('fee_minor');
         $collected = Payment::where('status', PaymentStatus::Paid)->where('paid_at', '>=', $from)->where('paid_at', '<', $until)
-            ->selectRaw('method, currency, sum(amount_minor) as amount')->groupBy('method', 'currency')->toBase()->get();
-        $refunds = Refund::with('payment')->where('status', RefundStatus::Sent)->whereIn('id', LedgerJournal::where('kind', 'refund')
+            ->selectRaw('method, sum(amount_minor) as amount')->groupBy('method')->toBase()->get();
+        $refunds = Refund::where('status', RefundStatus::Sent)->whereIn('id', LedgerJournal::where('kind', 'refund')
             ->where('created_at', '>=', $from)->where('created_at', '<', $until)->selectRaw("cast(substring_index(source, ':', -1) as unsigned)"))->get();
         $first = LedgerJournal::min('created_at');
 
@@ -63,10 +63,10 @@ class FinanceController extends Controller
                 'count' => $late->clone()->distinct()->count('tutor_profile_id'), 'amount_minor' => (int) $late->sum('fee_minor'),
                 'collection_percent' => $paid + $overdue === 0 ? null : (int) round(100 * $paid / ($paid + $overdue)),
             ],
-            'refunds' => ['count' => $refunds->count(), 'amount_minor' => $refunds->sum(fn (Refund $refund): int => $report->inTaka($refund->amount_minor, $refund->payment->currency))],
+            'refunds' => ['count' => $refunds->count(), 'amount_minor' => (int) $refunds->sum('amount_minor')],
             'collected' => collect(PaymentMethod::cases())->map(fn (PaymentMethod $method): array => [
                 'method' => $method,
-                'amount_minor' => $collected->where('method', $method->value)->sum(fn (object $row): int => $report->inTaka((int) $row->amount, $row->currency)),
+                'amount_minor' => (int) $collected->where('method', $method->value)->sum('amount'),
             ])->filter(fn (array $row): bool => $row['amount_minor'] > 0)->sortByDesc('amount_minor')->values(),
             'payouts' => [...$this->owed($payouts), 'day' => $settings->get('classes.payout_day')],
         ]]);

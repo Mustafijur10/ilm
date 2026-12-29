@@ -68,7 +68,7 @@ export type PublicPricing = {
     slug: string;
     group: "matching" | "academy";
     price_minor: number;
-    currency: "BDT" | "USD";
+    currency: "BDT";
     classes_per_month: number | null;
     name: string;
   }[];

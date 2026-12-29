@@ -4,7 +4,7 @@
  * server, which keeps pages small on phones. `tests/texts.spec.ts` follows the
  * imports and tells what is missing here.
  */
-export const EVERYWHERE = ["brand", "errors", "nav", "ui"] as const;
+export const EVERYWHERE = ["brand", "errors", "nav", "problem", "ui"] as const;
 
 export const CLIENT_TEXTS = {
   "(site)": ["auth", "carousel", "contactPage", "pricingPage.calculator", "waitlist"],

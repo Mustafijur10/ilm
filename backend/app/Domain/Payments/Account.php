@@ -38,9 +38,6 @@ enum Account: string
     /** Clients paid for sessions that did not take place yet. */
     case ConsultHeld = 'consult_held';
 
-    /** Money that changes from one currency into another. */
-    case Exchange = 'exchange';
-
     /** Money ILM holds for a teacher until the next payout. */
     case TeacherShare = 'teacher_share';
 

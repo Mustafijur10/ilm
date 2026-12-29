@@ -74,9 +74,9 @@ class CatalogSeeder extends Seeder
         ['matching-basic', 'matching', 'Assisted matching · Basic', 'শিক্ষক বাছাই সেবা · বেসিক', 29900, 'BDT', null],
         ['matching-plus', 'matching', 'Assisted matching · Plus', 'শিক্ষক বাছাই সেবা · প্লাস', 49900, 'BDT', null],
         ['matching-care', 'matching', 'Assisted matching · Care', 'শিক্ষক বাছাই সেবা · কেয়ার', 79900, 'BDT', null],
-        ['academy-2-days', 'academy', 'Academy · 2 days a week', 'একাডেমি · সপ্তাহে ২ দিন', 3000, 'USD', 8],
-        ['academy-3-days', 'academy', 'Academy · 3 days a week', 'একাডেমি · সপ্তাহে ৩ দিন', 4000, 'USD', 12],
-        ['academy-5-days', 'academy', 'Academy · 5 days a week', 'একাডেমি · সপ্তাহে ৫ দিন', 5000, 'USD', 20],
+        ['academy-2-days', 'academy', 'Academy · 2 days a week', 'একাডেমি · সপ্তাহে ২ দিন', 360000, 'BDT', 8],
+        ['academy-3-days', 'academy', 'Academy · 3 days a week', 'একাডেমি · সপ্তাহে ৩ দিন', 480000, 'BDT', 12],
+        ['academy-5-days', 'academy', 'Academy · 5 days a week', 'একাডেমি · সপ্তাহে ৫ দিন', 600000, 'BDT', 20],
     ];
 
     public function run(): void

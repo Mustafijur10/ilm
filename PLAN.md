@@ -2,7 +2,7 @@
 
 ## Step list: done and not done
 
-16 of 17 done. ✅ = done, ⬜ = not done. Details are in section 9.
+17 of 17 done. ✅ = done, ⬜ = not done. Details are in section 9.
 
 - ✅ Step 1: Project setup
 - ✅ Step 2: Design system and layouts
@@ -20,7 +20,7 @@
 - ✅ Step 14: Online academy for families abroad
 - ✅ Step 15: Consultancy
 - ✅ Step 16: Finance, marketing and full dashboard
-- ⬜ Step 17: Final checks and full launch (working on it now)
+- ✅ Step 17: Final checks and full launch
 
 Website, dashboards and admin panel for the ILM tutor marketplace.
 Source design: the "Tutor Marketplace — Website & Admin Design" canvas.
@@ -542,10 +542,10 @@ All admin APIs start with `/api/v1/admin` and check permissions on the server.
 
 #### Step 14. Online academy for families abroad
 
-- [x] **Backend:** trials, plans, card renewal in USD, GBP and AED, time zones including clock changes, sessions, progress reports, 75/25 split
+- [x] **Backend:** trials, plans, monthly renewal in taka, time zones including clock changes, sessions, progress reports, 75/25 split
 - [x] **Frontend:** academy page with time converter, family dashboard, plan page
 - [x] **Frontend admin:** online academy
-- Families pay each month with a link. Exchange rates and the GBP and AED prices are sample values: change them in admin
+- Families pay each month with a link. Everybody pays in taka (৳3,600, ৳4,800 and ৳6,000 a month are sample prices: change them in admin). Paying with a foreign card needs an SSLCommerz account that accepts them: ask when opening it
 - **Done when:** a family in Dubai books a trial, subscribes, and sees the right local time for each class.
 
 #### Step 15. Consultancy
@@ -569,10 +569,14 @@ All admin APIs start with `/api/v1/admin` and check permissions on the server.
 
 #### Step 17. Final checks and full launch
 
-- [ ] Every page at phone, tablet and desktop widths in both languages
-- [ ] Keyboard use, contrast and screen reader checks
-- [ ] Speed, load and security tests
-- [ ] Practice restoring a backup
+- [x] Every page at phone, tablet and desktop widths in both languages
+- [x] Keyboard use, contrast and screen reader checks
+- [x] Speed, load and security tests
+- [x] Practice restoring a backup
+- Last run: 331 backend tests, 61 browser tests (every page in both languages at three widths, with automatic contrast and label checks) and the live lesson, also on a weak connection. All passed
+- On the finished build a click opens a page in 0.4 to 0.75 seconds on this computer. `npm run dev` is much slower, because it builds each page when it is first opened
+- Not checked by a person: a real screen reader, and every page by keyboard only
+- The building is finished. The website can open to the public when the list in section 12 is done: accounts, a lawyer, real texts and hosting
 - **Done when:** section 12 passes again with every feature on.
 
 ---

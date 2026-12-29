@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/display";
 import { Checkbox, SelectField, TextArea, TextField } from "@/components/ui/field";
@@ -12,8 +12,9 @@ import { SaveBar } from "@/features/save-bar";
 import { useSave } from "@/features/use-save";
 import { formValues } from "@/features/use-submit";
 import { apiGet, apiPost, apiSend } from "@/lib/api-client";
+import { formatMoney } from "@/lib/format";
 import { InZone, PlaceFields, type Country } from "./parts";
-import { CURRENCIES, type Prices, type Subscription, type Zones } from "./types";
+import type { Subscription, Zones } from "./types";
 import { cityOf, clockIn, DHAKA, momentIn } from "./zones";
 
 type Teacher = { id: number; name: string };
@@ -227,10 +228,8 @@ export type EnrolLists = {
   countries: Country[];
   zones: Zones;
   courses: { id: number; title: string }[];
-  plans: { id: number; name: string; prices: Prices }[];
+  plans: { id: number; name: string; price_minor: number }[];
 };
-
-const CURRENCY: Record<string, string> = { GB: "GBP", AE: "AED" };
 
 function EnrolFields({
   trial,
@@ -242,6 +241,7 @@ function EnrolFields({
   fields: Record<string, string | undefined>;
 }) {
   const t = useTranslations("academyAdmin");
+  const locale = useLocale();
   const [zone, setZone] = useState(trial?.timezone ?? lists.zones.AE[0]);
   return (
     <>
@@ -268,20 +268,13 @@ function EnrolFields({
           </option>
         ))}
       </SelectField>
-      <div className="grid items-start gap-4 sm:grid-cols-2">
-        <SelectField label={t("plan")} name="academy_plan_id" error={fields.academy_plan_id}>
-          {lists.plans.map(({ id, name, prices }) => (
-            <option key={id} value={id}>
-              {name} · ${prices.USD / 100}
-            </option>
-          ))}
-        </SelectField>
-        <SelectField label={t("currency")} name="currency" defaultValue={CURRENCY[trial?.country ?? ""] ?? "USD"}>
-          {CURRENCIES.map((currency) => (
-            <option key={currency}>{currency}</option>
-          ))}
-        </SelectField>
-      </div>
+      <SelectField label={t("plan")} name="academy_plan_id" error={fields.academy_plan_id}>
+        {lists.plans.map(({ id, name, price_minor }) => (
+          <option key={id} value={id}>
+            {name} · {formatMoney(price_minor, "BDT", locale)}
+          </option>
+        ))}
+      </SelectField>
       <TeacherField start={trial?.teacher} gender={trial?.teacher_gender} error={fields.tutor_profile_id} />
       <TimesField start={[]} zone={zone} error={timesError(fields)} />
       <TextField label={t("link")} name="meeting_link" type="url" defaultValue={trial?.meeting_link ?? ""} error={fields.meeting_link} />
@@ -362,7 +355,7 @@ export type AdminPlan = {
   days_per_week: number;
   classes: number;
   minutes: number;
-  prices: Prices;
+  price_minor: number;
   is_popular: boolean;
   is_active: boolean;
 };
@@ -388,7 +381,7 @@ export function PlanForm({ plan }: { plan: AdminPlan }) {
               name_bn: values.name_bn,
               classes: whole(values.classes),
               minutes: whole(values.minutes),
-              prices: Object.fromEntries(CURRENCIES.map((currency) => [currency, cents(values[currency])])),
+              price_minor: cents(values.price),
               is_popular: values.is_popular === "on",
               is_active: values.is_active === "on",
             }),
@@ -402,18 +395,13 @@ export function PlanForm({ plan }: { plan: AdminPlan }) {
           <TextField label={t("classes")} name="classes" type="number" defaultValue={plan.classes} error={form.fields.classes} />
           <TextField label={t("minutes")} name="minutes" type="number" defaultValue={plan.minutes} error={form.fields.minutes} />
         </div>
-        <div className="grid grid-cols-3 items-start gap-3">
-          {CURRENCIES.map((currency) => (
-            <TextField
-              key={currency}
-              label={currency}
-              name={currency}
-              inputMode="decimal"
-              defaultValue={plan.prices[currency] / 100}
-              error={form.fields[`prices.${currency}`]}
-            />
-          ))}
-        </div>
+        <TextField
+          label={t("price")}
+          name="price"
+          inputMode="decimal"
+          defaultValue={plan.price_minor / 100}
+          error={form.fields.price_minor}
+        />
         <div className="flex flex-wrap gap-x-6">
           <Checkbox name="is_popular" defaultChecked={plan.is_popular} label={t("popular")} />
           <Checkbox name="is_active" defaultChecked={plan.is_active} label={t("active")} />
@@ -481,9 +469,8 @@ export function CourseForm({ course }: { course: AdminCourse }) {
   );
 }
 
-const RATES = ["usd_rate", "gbp_rate", "aed_rate"] as const;
 const RULES = ["trial_minutes", "notice_hours", "renew_days"] as const;
-export type AcademyRules = Record<(typeof RATES)[number] | (typeof RULES)[number], number>;
+export type AcademyRules = Record<(typeof RULES)[number], number>;
 
 export function RulesForm({ rules }: { rules: AcademyRules }) {
   const t = useTranslations("academyAdmin");
@@ -499,7 +486,6 @@ export function RulesForm({ rules }: { rules: AcademyRules }) {
           const values = formValues(event.currentTarget);
           form.save(() =>
             apiSend("PUT", "/admin/settings/academy", {
-              ...Object.fromEntries(RATES.map((name) => [name, cents(values[name])])),
               ...Object.fromEntries(RULES.map((name) => [name, whole(values[name])])),
             }),
           );
@@ -507,13 +493,13 @@ export function RulesForm({ rules }: { rules: AcademyRules }) {
       >
         <h2 className="text-[17px] font-extrabold">{t("rules")}</h2>
         <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {[...RATES, ...RULES].map((name) => (
+          {RULES.map((name) => (
             <TextField
               key={name}
               label={t(`rule.${name}`)}
               name={name}
-              inputMode="decimal"
-              defaultValue={name.endsWith("_rate") ? rules[name] / 100 : rules[name]}
+              inputMode="numeric"
+              defaultValue={rules[name]}
               error={form.fields[name]}
             />
           ))}

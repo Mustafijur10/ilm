@@ -35,7 +35,7 @@ type Move = {
   who: string | null;
   method: Method | null;
   amount_minor: number;
-  currency: "BDT" | "USD" | "GBP" | "AED";
+  currency: "BDT";
 };
 type Expense = {
   id: number;

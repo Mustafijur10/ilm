@@ -9,7 +9,7 @@ import { formatMoney, formatNumber } from "@/lib/format";
 import { TimeConverter } from "./converter";
 import { countriesOf } from "./countries";
 import { TrialForm } from "./trial-form";
-import { CURRENCIES, type Course, type Plan, type Zones } from "./types";
+import type { Course, Plan, Zones } from "./types";
 
 const TONES = { quran: "primary", language: "warning", school: "info" } as const;
 /** The places of the design's converter. */
@@ -88,13 +88,8 @@ export async function AcademyPage() {
                   {plan.is_popular && <Badge tone="warning">{t("popular")}</Badge>}
                 </div>
                 <p>
-                  <b className="text-[40px] leading-none font-extrabold">{formatMoney(plan.prices.USD, "USD", locale)}</b>{" "}
+                  <b className="text-[40px] leading-none font-extrabold">{formatMoney(plan.price_minor, "BDT", locale)}</b>{" "}
                   <span className="text-muted">{t("perMonth")}</span>
-                  <span className="mt-2 block text-sm text-muted">
-                    {CURRENCIES.slice(1)
-                      .map((currency) => formatMoney(plan.prices[currency], currency, locale))
-                      .join(" · ")}
-                  </span>
                 </p>
                 <ul className="flex flex-col gap-2 text-sm">
                   {[t("classes", { count: number(plan.classes), minutes: number(plan.minutes) }), ...plan.features].map((line) => (
